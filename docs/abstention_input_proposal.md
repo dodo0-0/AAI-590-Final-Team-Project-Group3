@@ -1,5 +1,12 @@
 # AP-2 input and observability proposal - v0.1
 
+**Scope clarification 2026-11-17:**
+[Vendor-restricted visibility](research_scope.md) is primary (D022). The input
+proposal must distinguish structural metric unavailability, report failure
+and unknown capability. Required KPI/model compatibility and its treatment
+under each profile remain unagreed. No vendor mapping or API is established
+by a dataset column or by AP-1 completeness.
+
 **Status: UNAGREED REVIEW DRAFT - 2026-11-16.** This document proposes the
 smallest handoff needed for Gaurav's [abstention policy](abstention_policy.md).
 It assigns no model, calibration, degradation or playback implementation to

@@ -4,6 +4,13 @@ These are information requests and interface topics, not agreed contracts.
 Gaurav must approve definitions and interfaces before implementation depends
 on them. No messages have been sent to teammates by this assistant.
 
+**Priority confirmed 2026-11-17:**
+[Vendor-restricted visibility](../docs/research_scope.md) is primary. Need
+capability evidence before selecting profiles. Nitendra's model/input
+compatibility and Marco's distinction between structural absence and report
+failure are discussion dependencies, not assigned implementation contracts.
+Shortcut checks support validity; degraded-report scenarios are secondary.
+
 | Owner | Needed information/artifact | Enables |
 | --- | --- | --- |
 | Gaurav/team | Local radio data now present and hash-identified; Kaggle revision unavailable to Gaurav; no team exporter/capture notes available | Continue independent evidence assessment; do not wait for assumed existing team artifacts |

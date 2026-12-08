@@ -1,4 +1,12 @@
-# Evaluation protocol — v1.0
+# Evaluation protocol — v1.1
+
+**Scope clarification 2026-11-17 (D022):**
+[Vendor-restricted visibility](research_scope.md) is the primary question.
+EP-1–EP-6 remain the approved foundation; capability evidence, restriction
+profiles and a profile-comparison extension remain pending CAP-01/CAP-02.
+Shortcut checks support validity. Section 10's dropped/stale-report scenarios
+are secondary, separately justified conditions, not substitutes for structural
+measurement restrictions. No numerical definition or existing manifest changes.
 
 **Status: EP-1 THROUGH EP-6 APPROVED; TEAM INTERFACES AND QUALITY PARAMETERS GATED — 2026-11-15.**
 Gaurav approved timing separation, provisional whole-source-file grouping,
@@ -13,8 +21,9 @@ performance. Optional extensions marked proposed below remain unadopted.
 
 Gaurav owns evaluation, threats and abstention; Nitendra owns models and
 calibration; Marco owns degradation and playback. Their interfaces below are
-proposals. The seven-week scope favors one binary evaluation, a fixed set of
-shortcut comparisons and a simple abstention baseline. Multiclass model
+proposals. The seven-week scope favors one binary evaluation of justified
+telemetry restrictions and a simple abstention baseline, with supporting
+shortcut validity checks. Restriction comparisons still need approval. Multiclass model
 development, new training frameworks and simulators are outside this draft.
 
 ## 1. Review decisions and recommended starting point
@@ -283,6 +292,10 @@ conditions; do not change a maximum to a mean after seeing test performance.
 
 ## 6. Feature-group shortcut audit
 
+Under D022 these are supporting validity checks. Semantic feature groups are
+not documented vendor-capability profiles. CAP-01/CAP-02 must establish that
+separate evidence and review before vendor-restriction comparisons.
+
 The following are provisional semantic groups, not validated allowlists:
 
 | Comparison | Candidate definition | Required check |
@@ -467,7 +480,7 @@ exists; otherwise ABSTAIN. This prevents partial observation from silently
 certifying a benign capture. Report both levels. A quality policy can abstain
 more on attacks even if retained accuracy improves; that is not a security gain.
 
-## 10. Paired degradation with Marco
+## 10. Secondary paired report degradation with Marco
 
 Freeze held-out clean units first and create degraded counterparts of the same
 source/capture and window IDs. Retain the clean reference grid for labels and

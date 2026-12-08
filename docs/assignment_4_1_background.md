@@ -1,0 +1,51 @@
+# 3 Literature Review
+
+Open Radio Access Network (O-RAN) research connects network programmability with security and monitoring challenges. Polese et al. (2023) describe disaggregated radio access components communicating through open interfaces and supporting data-driven control through RAN Intelligent Controllers. Their review establishes the architectural context for machine-learning-based monitoring and identifies security challenges around interfaces, software components, and intelligent control.
+
+Wen et al. (2026) identify a more specific constraint: security applications may require measurements that a RAN vendor does not expose. Their preliminary TELERAN system combines an extended Berkeley Packet Filter (eBPF) kernel filter with user-space protocol parsing to obtain programmable telemetry without modifying the RAN source code. The authors demonstrate integration with OpenAirInterface and srsRAN, addressing telemetry acquisition and portability. Their prototype does not establish detection reliability under every restricted measurement set; encrypted traffic and security hardening remain future work. Obtaining additional visibility and evaluating decisions when visibility remains limited are therefore distinct questions. This distinction places measurement availability, rather than model capacity alone, within the background of O-RAN security research.
+
+Intrusion detection has several complementary approaches. Scarfone and Mell (2007) distinguish signature matching, anomaly detection against normal-behavior profiles, and stateful analysis against expected protocol behavior. Signatures recognize known threats but have limited ability to identify unfamiliar attacks. Anomaly detection can identify unfamiliar behavior, although legitimate changes can also produce alerts. Unusual activity therefore requires interpretation rather than automatically implying malicious behavior.
+
+Radio telemetry adds an observation modality beyond conventional packet and flow records. Abed Zadeh et al. (2025) describe NetsLab-5GORAN-IDD as a multimodal dataset containing network captures and radio telemetry from a 5G O-RAN testbed. The published dataset description lists benign activity and denial-of-service, distributed denial-of-service, probing, brute-force, and web-attack scenarios, alongside radio measurements such as signal quality, modulation and coding, and block error rate. Such paired modalities provide a basis for studying associations between network activity and radio conditions. However, scenario labels describe the circumstances of collection; they do not, by themselves, establish that every measured device is malicious or that a particular radio measurement uniquely identifies attack behavior.
+
+Fard et al. (2026) directly examine cross-layer detection on NetsLab-5GORAN-IDD, comparing radio telemetry, network flows, and score-level fusion across seven architectures and ten run-disjoint seeds. Radio-only detection matched or exceeded flow-only detection across the architectures. Mean fusion improved detection at the selected 1% window-level false-positive operating point for only GRU and Transformer, although multiclass macro-F1 improved across all models. The radio-versus-fusion differences were not statistically significant in their paired tests. DoS-to-benign confusion nevertheless persisted at 27%-46% across 42 model, modality, and window configurations. Their findings concern one testbed and windowed statistical representations; some missing clocks were assigned from sample indices. These qualifications prevent interpreting the results as proof of universally superior radio features or an intrinsic limit on DoS detectability. The study instead illustrates that adding telemetry does not necessarily improve a detector's operating-point performance.
+
+Established methods offer complementary ways to represent measurements. Breiman (2001) developed random forests by combining randomized decision trees and analyzing individual-tree strength and correlation. Such ensembles model nonlinear relationships among structured inputs. Applied independently to records, however, they do not automatically represent temporal evolution. Sequence architectures address a different representational question, rather than providing an unconditional improvement over structured classifiers.
+
+Cho et al. (2014) introduced gated recurrent units (GRUs) within a recurrent encoder-decoder for statistical machine translation. Their gates control how a hidden representation retains and updates information across sequence positions. This establishes the method's origin and mechanism, while evidence from language modeling does not itself establish suitability for radio intrusion detection.
+
+Bai et al. (2018) developed a temporal convolutional network (TCN) using causal, dilated convolutions and residual blocks. Causality restricts dependence to current and earlier positions; dilation expands accessible history. Their comparison found advantages over canonical recurrent networks on several sequence benchmarks, including longer effective memory. These findings support TCNs as an alternative architecture without establishing their superiority for every security application.
+
+Similar intrusion-detection studies provide more direct application evidence. Cao et al. (2022) combined convolutional feature extraction with a GRU in a network intrusion classifier evaluated on NSL-KDD, UNSW-NB15, and CIC-IDS2017. Their system also included sampling, feature-selection, and attention components, so its findings concern the combined pipeline rather than a GRU alone. Song et al. (2023) developed TGA, combining a TCN, a bidirectional GRU, and attention, and reported 97.83% accuracy on CSE-CIC-IDS2018. These examples demonstrate the use of temporal architectures in intrusion classification, but their traffic benchmarks and composite architectures do not establish performance on O-RAN radio telemetry. Bidirectional processing also requires attention to which observations are available when a decision is made.
+
+Experimental design also affects these interpretations. Pendlebury et al. (2019) developed TESSERACT to examine spatial and temporal bias in Android malware classification. They showed that unrepresentative data distributions and inappropriate time splits could inflate performance. Although the application differs from radio telemetry, their findings establish why collection context and temporal relationships require scrutiny; they do not demonstrate a recording-day shortcut in a particular O-RAN dataset.
+
+Reliability also includes whether a classifier should issue a prediction. Guo et al. (2017) showed that neural confidence can be poorly calibrated and evaluated temperature scaling. Geifman and El-Yaniv (2017) studied selective classification, trading prediction coverage for reduced error on accepted inputs. Their non-radio benchmarks establish the concepts, not an O-RAN telemetry cutoff or a guarantee under distribution shift. Confidence-based rejection and rejection for unavailable measurements should therefore remain distinct.
+
+# Works Cited
+
+Abed Zadeh, F., Civciss, A., Wickrama Arachchilage, V. R., Liyanage, M., & Sandeepa, C. (2025). *5G open radio access network multi-modal intrusion detection dataset (NetsLab-5GORAN-IDD)* [Data set]. Zenodo. https://zenodo.org/records/18923275
+
+Bai, S., Kolter, J. Z., & Koltun, V. (2018). *An empirical evaluation of generic convolutional and recurrent networks for sequence modeling* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.1803.01271
+
+Breiman, L. (2001). Random forests. *Machine Learning, 45*, 5-32. https://doi.org/10.1023/A:1010933404324
+
+Cao, B., Li, C., Song, Y., Qin, Y., & Chen, C. (2022). Network intrusion detection model based on CNN and GRU. *Applied Sciences, 12*(9), Article 4184. https://doi.org/10.3390/app12094184
+
+Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., & Bengio, Y. (2014). Learning phrase representations using RNN encoder-decoder for statistical machine translation. In *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)* (pp. 1724-1734). Association for Computational Linguistics. https://doi.org/10.3115/v1/D14-1179
+
+Fard, H., Komarov, I., & Wunder, G. (2026). *Cross-layer intrusion detection in 5G O-RAN: Gains and limits of fusing radio telemetry with network flow records* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2606.22450
+
+Geifman, Y., & El-Yaniv, R. (2017). *Selective classification for deep neural networks* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.1705.08500
+
+Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. In *Proceedings of the 34th International Conference on Machine Learning* (Vol. 70, pp. 1321-1330). PMLR. https://proceedings.mlr.press/v70/guo17a.html
+
+Pendlebury, F., Pierazzi, F., Jordaney, R., Kinder, J., & Cavallaro, L. (2019). TESSERACT: Eliminating experimental bias in malware classification across space and time. In *28th USENIX Security Symposium (USENIX Security 19)* (pp. 729-746). USENIX Association. https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury
+
+Polese, M., Bonati, L., D'Oro, S., Basagni, S., & Melodia, T. (2023). Understanding O-RAN: Architecture, interfaces, algorithms, security, and research challenges. *IEEE Communications Surveys & Tutorials, 25*(2), 1376-1411. https://doi.org/10.1109/COMST.2023.3239220
+
+Scarfone, K., & Mell, P. (2007). *Guide to intrusion detection and prevention systems (IDPS)* (NIST Special Publication 800-94). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-94
+
+Song, Y., Luktarhan, N., Shi, Z., & Wu, H. (2023). TGA: A novel network intrusion detection method based on TCN, BiGRU and attention mechanism. *Electronics, 12*(13), Article 2849. https://doi.org/10.3390/electronics12132849
+
+Wen, H., Yegneswaran, V., Porras, P., Gehani, A., Sharma, P., & Lin, Z. (2026). Towards bridging the telemetry gap for security applications in 6G OpenRANs via eBPF. In *Workshop on Security and Privacy of Next-Generation Networks (FutureG) 2026*. https://doi.org/10.14722/futureg.2026.23040

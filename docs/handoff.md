@@ -1,5 +1,14 @@
 # Gaurav workstream handoff - 2026-11-16
 
+**Assignment 5.1 update 2026-11-24:** A separately authorized custom GRU
+training demonstration now exists. Read [the actual evidence](ASSIGNMENT_5_1_EVIDENCE.md)
+and notebook 04. It is smoke-test training only; capture independence remains
+unverified. Final models/calibration remain Nitendra-owned. The old ZIP and
+its statements about absent fitted weights describe the original snapshot.
+New code/notebook/docs come from the current checkout; its trained checkpoint,
+JSON/JSONL and validation evidence are separate ignored results artifacts,
+listed in results/README.md. No upload/push or final model handoff is claimed.
+
 **Scope update 2026-11-17:** Read [the current research scope](research_scope.md)
 before this historical handoff snapshot. Vendor-restricted visibility is primary;
 capability evidence/profile review (CAP-01/CAP-02) now lead the work plan.

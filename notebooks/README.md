@@ -90,3 +90,18 @@ Original narratives describe the investigation at each stage. Historical
 pending decisions do not override later approved protocol/policy documents
 or planning/checklist.md. Saving outputs changes only the combined notebook.
 
+## Assignment 5.1 GRU smoke test
+
+Open [04_assignment_5_1_gru_smoke.ipynb](04_assignment_5_1_gru_smoke.ipynb),
+select rocm-jupyter (Python 3.11.14, PyTorch 2.9.1+cpu here), restart and Run All.
+Its three code cells display the architecture and verify actual saved training
+evidence/checkpoint; RUN_NEW_TRAINING=False prevents another training run.
+The audit-only project .venv lacks Torch. Other environments need the optional
+requirements-training.txt plus notebook dependencies.
+
+Restore results/assignment_5_1_gru_smoke_2026-11-24/ to view the existing run.
+To demonstrate a new epoch, restore data/radio and the original cohort/window/
+split JSON artifacts, then set RUN_NEW_TRAINING=True. It creates a distinct
+output directory and retains earlier evidence. No original notebook is changed.
+Read [the exact configuration and limitations](../docs/ASSIGNMENT_5_1_EVIDENCE.md).
+This is training smoke evidence only, with no validation/test/vendor result.

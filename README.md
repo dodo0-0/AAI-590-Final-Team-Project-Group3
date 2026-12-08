@@ -1,196 +1,191 @@
-# AAI-590: Intrusion detection with vendor-restricted O-RAN telemetry
+# Intrusion Detection with Vendor-Restricted O-RAN Telemetry
 
-Working title: **Intrusion Detection with Vendor-Restricted O-RAN Telemetry**.
-Primary question confirmed by Gaurav on 2026-11-17: how reliably can detection
-operate with vendor-restricted measurements, and when should it abstain?
-See [the scope clarification](docs/research_scope.md). Shortcut checks support
-evaluation validity; dropped/stale-report scenarios are secondary. No vendor
-capability profile or restriction experiment has yet been validated.
+This project is part of **AAI-590** in the Applied Artificial Intelligence
+program at the **University of San Diego**. Team: **Group 3**.
 
-This workspace supports Gaurav's threat modeling, evaluation protocol, and
-abstention policy responsibilities. Nitendra owns ML baselines, GRU/TCN models,
-and calibration; Marco owns E2-based degradation models and playback.
+**Project Status: Active.** Research and integration are in progress.
+Documentation checked December 8, 2026; this is not a completed-system claim.
 
-Start each session with [the checklist](planning/checklist.md) and
-[the progress log](docs/progress.md). The checklist is the task status authority.
-For GitHub/Drive sharing and teammate onboarding, use the
-[handoff guide](docs/handoff.md).
-Its [November 24 EDA update instructions](docs/handoff.md#november-24-eda-update)
-show exactly which two files to add to Drive and where teammates restore them.
+**Repository:** [AAI-590 Final Team Project Group 3](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3)
 
-## Current state
+## Installation
 
-The workspace was empty at inspection on 2026-11-08. As of 2026-11-15,
-the current radio subset is extracted, three original audit notebooks and a
-combined audit notebook are available,
-and tested utilities document structural and provenance findings. No model
-performance experiment has been executed here. Evaluation definitions EP-1
-through EP-6 are approved; quality parameters and teammate interfaces remain gated.
-
-- [Dataset inventory and evidence gaps](docs/dataset_inventory.md)
-- [EDA cleaning ledger and interpretation follow-up](docs/eda_cleaning_addendum.md)
-- [Reviewed bounded threat model](docs/threat_model.md)
-- [Abstention-policy draft and pending decisions](docs/abstention_policy.md)
-- [AP-2 input proposal for teammate review](docs/abstention_input_proposal.md)
-- [Milestones](planning/milestones.md)
-- [Team dependencies](planning/team_dependencies.md)
-- [Methodological decisions](docs/decisions.md)
-- [Approved evaluation definitions and remaining gates](docs/evaluation_protocol.md)
-
-The protocol records approvals and remaining interface/quality-policy gates.
-A dedicated abstention-policy draft is available. AP-1 completeness is approved;
-required quality inputs, numerical cutoffs and security budgets remain pending.
-`src/reliability/completeness.py` computes the approved minimum from explicit
-expected positions and observed-valid masks. It chooses no KPIs/cutoffs and
-does not execute an abstention policy or establish a producer contract.
-`src/reliability/data_audit.py` implements
-the first read-only structural inventory with synthetic pytest coverage.
-The six milestones are recorded in the checklist; models, run reconstruction
-and quality-policy execution are not implemented. The pure
-`src/reliability/outcome_metrics.py` helper counts supplied binary truth against
-BENIGN/ATTACK/ABSTAIN outcomes and reports denominators/NA reasons. It requires
-all planned labeled units; it does not load predictions, choose thresholds,
-aggregate windows or compute ranking metrics. Synthetic tests are not measured
-detector results.
-
-## Development setup (PowerShell, Python 3.11+)
+Use Python 3.11 or later. Run these commands from PowerShell:
 
 ```powershell
+git clone https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3.git
+cd AAI-590-Final-Team-Project-Group3
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Pytest is pinned as a direct development dependency; this is not a complete
-environment lock. Record resolved package versions with implementation and
-experiment artifacts. Run tests from the project root: pytest adds `src/` to
-its import path. No editable package installation is needed at this stage.
-Tests cover inventory logic; they do not establish research findings.
+Torch-dependent tests may skip until the training dependency is installed.
+Raw data and results are distributed separately; cloning alone does not make
+the notebooks or training pipeline executable. See [setup.md](setup.md) for
+notebook/training dependencies, data restoration and execution steps. Preserve
+local changes before synchronizing an existing checkout.
 
-## Read-only inventory
+## Project Intro/Objective
 
-```powershell
-.\.venv\Scripts\python.exe src/reliability/data_audit.py --root data/radio --output results/radio_inventory_2026-11-13.json
-```
+The project investigates how reliably intrusion detection can operate when
+O-RAN implementations expose only a restricted subset of radio telemetry,
+and when the detector should withhold a prediction. The intended application
+is security monitoring with explicit limits on what available measurements
+can support. The study uses recorded NetsLab-5GORAN-IDD radio telemetry for
+offline analysis; it does not claim live deployment or automated mitigation.
 
-Use a new output filename on reruns: the command refuses to overwrite an
-existing output or write inside the source directory. It verifies extracted
-file hashes against the extraction manifest when supplied, inventories the
-SQLite schema/NULLs/distinct values/labels and JSONL source fields/timestamp
-availability, and checks source hashes again afterward. It does not interpret
-timestamp units, reconstruct runs, reconcile rows or select model features.
-See [initial findings](docs/data_audit_findings.md).
+Vendor-restricted visibility is the primary question. A measurement never
+exposed by an implementation differs from an intermittently missing or stale
+report. Reliability and abstention support this question; shortcut checks
+support evaluation validity. Report-degradation experiments are secondary
+and require separate justification. See [research scope](docs/research_scope.md).
 
-## Research notebook
+## Partners/Contributors
 
-For all three audits in one place, open
-[00_combined_dataset_audit.ipynb](notebooks/00_combined_dataset_audit.ipynb).
-Select Python 3.11+ (including your rocm-jupyter kernel), restart once and
-Run All. Do not restart between parts. It includes the 23 original nonempty
-code cells unchanged, with a contents list and sequential sections.
-The November 24 Part 4 adds one descriptive-summary cell (24 code cells total)
-and links the cleaning/interpretation ledger. Existing result manifests must
-be restored under results/ to execute that section. Original
-decision-gate text describes the audit stage; current approvals live in the linked documents
-and checklist. The three original notebooks remain unchanged.
+| Contributor | Assigned workstream |
+| --- | --- |
+| Gaurav SS | Threat model, evaluation protocol and abstention policy; supporting audits/EDA and project introduction |
+| Nitendra Tiwari | Model development, training pipeline and calibration |
+| Marco Gonzalez Ortiz | Telemetry interface and observable-quality masks; degradation/playback remains secondary under the scope clarification |
 
-Open [01_dataset_understanding.ipynb](notebooks/01_dataset_understanding.ipynb)
-and select the project `.venv` interpreter. Restart the kernel and Run All.
-It recomputes the tested audit and explains schema, labels, count differences,
-timestamp availability and pending lineage questions without altering inputs.
-See [notebook setup and execution](notebooks/README.md) for optional
-dependencies and the command for execution without an interactive editor.
-The root-level EDA notebook's analysis code and saved outputs are preserved;
-its Markdown now clarifies the provisional UTC interpretation and links the addendum.
+Weekly assignment drafts do not transfer ownership of teammates' implementations.
+Interfaces remain proposals until the relevant team members record agreement.
+No external project partner is identified.
 
-## Source-to-database diagnostics
+## Methods Used
 
-[02_source_database_reconciliation.ipynb](notebooks/02_source_database_reconciliation.ipynb)
-explains exact radio/metadata candidate comparisons and retains ambiguous,
-unmatched and unusable occurrences. It runs independently of notebook 01.
-The saved notebook 01 was preserved. Matching logic lives in a tested module:
+- Descriptive statistics, data visualization and feature-association analysis.
+- Read-only source/database reconciliation and timestamp-provenance checks.
+- Threat modeling and leakage prevention through provisional source-file groups.
+- Deep learning: custom PyTorch GRU and TCN classifiers; an order-free linear baseline.
+- Training-only standardization, grouped cross-validation, temperature scaling
+  and development-set discrimination/calibration metrics.
+- Required-measurement completeness, availability/validity masks and
+  BENIGN/ATTACK/ABSTAIN outcome accounting.
 
-```powershell
-.\.venv\Scripts\python.exe src/reliability/reconciliation.py --root data/radio --output results/radio_reconciliation_2026-11-13.json
-```
+The final integrated abstention policy and vendor-restriction comparison are
+not yet demonstrated. Synthetic tests are not measured detector results.
 
-Choose a new filename on reruns. Output is written outside the input folder
-without overwriting files. The local detailed JSON includes candidate groups,
-source path/line references and database rowids. These references are not run
-IDs. See [reconciliation findings](docs/reconciliation_findings.md) for methods,
-results and unresolved timing provenance.
+## Technologies
 
-## Timing and provenance diagnostics
+| Technology | Use |
+| --- | --- |
+| Python 3.11+ | Audit, evaluation and modeling components |
+| SQLite / SQL | Read-only access to the radio database |
+| Jupyter / IPython | Analysis notebooks and saved evidence |
+| PyTorch | Custom models, optimization and checkpoints |
+| pandas, NumPy, Matplotlib, seaborn | Original descriptive EDA and visualizations |
+| pytest | Synthetic unit and integration checks |
+| Git / GitHub | Source history and team collaboration |
 
-[03_timing_and_metadata_provenance.ipynb](notebooks/03_timing_and_metadata_provenance.ipynb)
-describes original-order raw timestamp steps, exact-identity cross-file
-overlaps and the questionable DoS metadata coincidences. It preserves all
-records and does not assign runs. The ZIP directory inspection is optional.
+Dependency lists are direct requirements, not complete environment locks.
+Record resolved versions and hardware with each actual experiment.
 
-```powershell
-.\.venv\Scripts\python.exe src/reliability/timing_audit.py --root data/radio --archive data/archive_2.zip --output results/timing_audit_2026-11-15.json
-```
+## Project Description
 
-Omit `--archive` if the ZIP is unavailable; choose a new output filename on
-reruns. See [timing findings](docs/timing_findings.md) and
-[external provenance review](docs/provenance_sources.md). Raw-unit clock
-diagnostics do not verify timestamp semantics or independent capture IDs.
+### Dataset and analysis population
 
-## Approved cohort and provisional group manifest
+The dataset is **NetsLab-5GORAN-IDD**. See its
+[publisher record](https://zenodo.org/records/18923275) and
+[Kaggle source](https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd).
+This project uses the radio subset rather than network packet captures.
 
-EP-1 timing separation and EP-2 source-file grouping are approved; the rest
-of the evaluation protocol remains a draft. Reproduce the row-level manifest:
+| Inspected local snapshot | Audit description |
+| --- | --- |
+| Selected files | Lower_Layer_Data.db and 49 source text files; 22,786,276 bytes total, excluding the extraction manifest |
+| Database table | 45,244 reports and 25 stored columns, including identifiers and labels |
+| Primary cohort | 43,704 reports with matching source measurements and metadata |
+| Secondary cohort | 1,540 uncertain-clock reports retained for non-temporal diagnostics |
+| Scenario categories | Benign, BruteForce, DDoS, DoS, Probe and Web attacks |
+| Primary windows | 4,332 complete ten-report windows and 74 retained tails; 4,406 total |
+| Primary group allocation | 24/8/8 training/validation/test source-file groups; seed 42; three grouped CV folds within training |
 
-```powershell
-.\.venv\Scripts\python.exe src/reliability/cohort_manifest.py --root data/radio --reconciliation results/radio_reconciliation_2026-11-13.json --output results/cohort_group_manifest_ep1_ep2_2026-11-15.json
-```
+The initial model input set contains 13 radio measurements: `dlMcs`, `dlBler`,
+`ulMcs`, `ulBler`, `phr`, `pcmax`, `rsrq`, `sinr`, `rsrp`, `rssi`, `cqi`,
+`pucchSnr` and `puschSnr`. This is not a verified vendor capability profile.
+Identifiers, labels, source references and timestamps remain audit metadata
+rather than predictors. Byte counters remain excluded while their semantics
+are unresolved.
 
-Choose a new output filename on reruns. The command verifies the reconciled
-input snapshot and records all database rows, cohort flags, source path/line
-and provisional group IDs. No windows, split assignments or clock conversions
-are made. Current output has 43 provisional source-file groups, with 40 in
-the primary temporal cohort. Capture independence is unverified. Optional
-`--capture-links` accepts reviewed file links with evidence references;
-no links are currently applied. Unknown or contradictory source references
-stop construction instead of choosing an arbitrary match.
+Consult the [dataset inventory](docs/dataset_inventory.md),
+[schema findings](docs/data_audit_findings.md) and
+[cleaning/interpretation ledger](docs/eda_cleaning_addendum.md) for field
+interpretation, cleaning decisions and unresolved units. Later findings
+qualify the historical entries in these documents.
 
-## Approved report-window manifest
+### Research question and planned comparison
 
-EP-3 retains raw units/source order; EP-4 approves length/stride ten with
-partial tails preserved. Reproduce the primary-cohort window references:
+The working hypothesis is that restricting required telemetry can reduce
+detection effectiveness or the fraction of cases supporting a reliable
+decision. A justified comparison must report detection, false positives,
+coverage and unresolved attacks across reviewed availability profiles.
+This hypothesis has not yet been established by a completed restriction study.
 
-```powershell
-.\.venv\Scripts\python.exe src/reliability/window_manifest.py --root data/radio --cohort-manifest results/cohort_group_manifest_ep1_ep2_2026-11-15.json --output results/window_manifest_ep1_ep4_2026-11-15.json
-```
+The [threat model](docs/threat_model.md),
+[evaluation protocol](docs/evaluation_protocol.md) and
+[abstention policy](docs/abstention_policy.md) define the analytical boundary.
+EP-1 through EP-6 and AP-1 completeness are approved. Required model/quality
+interfaces, numerical quality cutoffs and security constraints remain pending.
 
-Choose a new output filename on reruns. Output covers all 43,704 primary
-reports in 4,332 full windows and 74 tails. Raw inputs are hash-verified before
-and after construction. Tails retain their actual expected report count;
-SHORT_WINDOW is a conditional reason for later unsupported scoring, not an
-already emitted prediction. No padding, time conversion, partitions or scores
-are produced. Model compatibility remains to be agreed with Nitendra.
+### Implemented work and remaining limits
 
-## Approved group partitions and training CV
+| Area | Current evidence and limits |
+| --- | --- |
+| Gaurav's audit/evaluation components | Saved audits/manifests, descriptive summaries, tested completeness and three-outcome accounting helpers; no integrated policy-performance claim |
+| Nitendra's development pipeline | GRU/TCN/linear code and tests merged through PR #1; his handoff reports CV/validation experiments, but logs, predictions and checkpoints must be obtained separately before independent verification |
+| Marco's mask producer | Clean-grid producer and evidence documentation are on GitHub; structural-exposure handling is implemented, but capability profiles and AP-2 remain unagreed |
+| Final experiment | Reviewed capability profiles, agreed interfaces and integrated full-denominator evaluation remain pending |
 
-EP-5 fixes approximate 60/20/20 source-group partitions, seed 42, and three
-training-only grouped CV folds. Reproduce the references:
+Latest remote contents inspected for this README were at
+[`f403b68`](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/commit/f403b686ce1d1cd7c30c82613a4762d7269eea36).
+See Nitendra's [handoff](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/f403b686ce1d1cd7c30c82613a4762d7269eea36/docs/nitendra_handoff_and_validation_evidence.md),
+the proposed [interface](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/f403b686ce1d1cd7c30c82613a4762d7269eea36/docs/integration_interface_nitendra_marco.md)
+and Marco's [mask-export evidence](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/f403b686ce1d1cd7c30c82613a4762d7269eea36/docs/observable_masks_evidence.md).
+Execution documentation is distinct from independent artifact verification.
+The local preparation workspace may lag remote code.
 
-```powershell
-.\.venv\Scripts\python.exe src/reliability/split_manifest.py --root data/radio --cohort-manifest results/cohort_group_manifest_ep1_ep2_2026-11-15.json --window-manifest results/window_manifest_ep1_ep4_2026-11-15.json --output results/split_manifest_ep1_ep5_2026-11-15.json
-```
+Known challenges include uncertain clock provenance, unverified capture
+independence, only two benign validation and two benign test groups, and
+limited attack-family support in a training fold. Windows count reports
+rather than verified seconds. These limits preclude claims of low operational
+false-positive rates, vendor-specific reliability or production readiness.
+Scored-only diagnostics must not replace abstention-aware accounting of all
+planned cases.
 
-Choose a new output filename on reruns. Primary groups are 24/8/8; full groups
-are 25/9/9 with one secondary-only group in each. Every row/window inherits
-one parent group's assignment. CV excludes outer validation/test groups.
-File-group separation is not proven capture independence. Per-family support
-gaps are recorded in the protocol and artifact. No model scores, preprocessing
-fits, thresholds or predictions are involved in constructing these partitions.
+### Navigate the work
 
-## Data handling
+- Start with [notebooks/00_combined_dataset_audit.ipynb](notebooks/00_combined_dataset_audit.ipynb),
+  combining provenance audits and descriptive follow-up.
+- The original [EDA notebook](AAI590_Data_Cleaning_EDA.ipynb) is retained;
+  its calendar-time plots do not override the approved raw-unit protocol.
+- The Assignment 5.1 GRU is smoke-test training, separate from the final
+  model comparison. Its GitHub location is
+  [initial-smoke-5-1](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/tree/f403b686ce1d1cd7c30c82613a4762d7269eea36/initial-smoke-5-1).
+- Use [setup.md](setup.md) for execution and [handoff](docs/handoff.md) for artifacts.
+- Use [planning/checklist.md](planning/checklist.md) as the task-status authority;
+  [progress](docs/progress.md) and [decisions](docs/decisions.md) retain evidence.
+- Follow the [code-submission checklist](docs/code_submission_checklist.md)
+  for notebook PDFs, raw Python files and the repository URL.
 
-Keep raw data outside version control. `data/` and `results/` contents are
-ignored by default; keep only their committed README files. Current locations
-and evidence are recorded in the dataset inventory. Record known source/version
-information, checksums, time semantics and source-to-run provenance, and mark
-unavailable fields explicitly. Experimental claims must respect those limits.
-Never commit credentials or raw telemetry.
+Raw data, result bundles, credentials, environments, caches and bytecode
+should remain outside Git. Input hashes identify the snapshot; an unavailable
+Kaggle revision must not be invented.
+
+## License
+
+No software license has been selected. The team must agree before adding a
+`LICENSE` file; this README does not assign one. The publisher's record lists
+the dataset under [CC BY 4.0](https://zenodo.org/records/18923275); verify the
+applicable terms for the exact data distribution used. Dataset terms are
+separate from the code-license decision.
+
+## Acknowledgments
+
+We acknowledge the University of San Diego Applied Artificial Intelligence
+program and the NetsLab-5GORAN-IDD dataset creators. Dataset attribution:
+
+Abed Zadeh, F., Civciss, A., Wickrama Arachchilage, V. R., Liyanage, M., &
+Sandeepa, C. (2025). *5G open radio access network multi-modal intrusion
+detection dataset (NetsLab-5GORAN-IDD)* [Data set]. Zenodo.
+https://zenodo.org/records/18923275

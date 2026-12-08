@@ -1,0 +1,3 @@
+# Optional Assignment 5.1 dependency. CPU is sufficient; no pretrained weights.
+# Executed in existing rocm-jupyter environment with torch 2.9.1+cpu.
+torch==2.9.1

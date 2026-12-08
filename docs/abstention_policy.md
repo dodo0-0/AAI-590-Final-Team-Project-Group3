@@ -1,4 +1,12 @@
-# Abstention policy - draft v0.2
+# Abstention policy - draft v0.3
+
+**Primary scope 2026-11-17 (D022):** The policy supports reliability under
+[vendor-restricted visibility](research_scope.md). A supported measurement
+with missing reports differs from a measurement the implementation never
+exposes. AP-1 completeness over required K does not establish sufficiency
+of K for detecting attacks. Do not silently redefine required inputs to hide
+a structural absence. Agreed model/profile compatibility remains gated by
+AP-2 and CAP-02; AP-1's formula and existing decisions remain unchanged.
 
 **Status: AP-1 APPROVED; ABS-01 IN PROGRESS - 2026-11-16.**
 This develops Gaurav's policy responsibility. EP-6 already approves the three

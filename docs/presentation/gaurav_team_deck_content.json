@@ -1,0 +1,350 @@
+{
+  "title": "Intrusion Detection with Vendor-Restricted O-RAN Telemetry",
+  "date": "2026-12-06",
+  "scope": "Gaurav contribution plus clearly marked teammate insertion slides",
+  "slides": [
+    {
+      "number": 1,
+      "kind": "cover",
+      "title": "Intrusion detection with restricted O-RAN telemetry",
+      "speaker": "Marco Gonzalez Ortiz",
+      "seconds": 15,
+      "cues": [
+        "Team introduction. Confirm the final shared title after adding the other contributions."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/research_scope.md"
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "placeholder",
+      "title": "Marco's approach",
+      "speaker": "Marco Gonzalez Ortiz",
+      "seconds": 75,
+      "cues": [
+        "Add your approach, observation context and verified implementation work. Write your own narration and cite your actual sources."
+      ],
+      "sources": [],
+      "prompts": [
+        "Approach and observation context",
+        "Verified telemetry support",
+        "Scope and limitations"
+      ]
+    },
+    {
+      "number": 3,
+      "kind": "placeholder",
+      "title": "Marco's telemetry and playback work",
+      "speaker": "Marco Gonzalez Ortiz",
+      "seconds": 75,
+      "cues": [
+        "Replace this slide with your actual inputs, conditions, alignment and demonstration. Distinguish structural unavailability from secondary report degradation."
+      ],
+      "sources": [],
+      "prompts": [
+        "Actual inputs and alignment",
+        "Implemented conditions or playback",
+        "Evidence and demonstration"
+      ]
+    },
+    {
+      "number": 4,
+      "kind": "cohort",
+      "title": "Source evidence determines the analysis cohort",
+      "speaker": "Gaurav SS",
+      "seconds": 35,
+      "cues": [
+        "My contribution establishes which data support our analysis and how we evaluate decisions. We audited 45,244 database reports. Matching source measurements and metadata support a primary cohort of 43,704 reports. We retain the other 1,540 separately because their source clocks and identity metadata are uncertain.",
+        "The chart shows scenario-label support in that primary cohort. These counts define our evidence base. They do not establish independent captures or detection performance."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/reconciliation_findings.md",
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/eda_cleaning_addendum.md",
+        "https://zenodo.org/records/18923275"
+      ],
+      "footer": "Source: Team source-reconciliation and EDA audits",
+      "cohort": [
+        43704,
+        1540
+      ],
+      "categories": {
+        "Benign": 10664,
+        "BruteForce": 3057,
+        "DDoS": 15084,
+        "DoS": 3181,
+        "Probe": 8445,
+        "Web Attacks": 3273
+      }
+    },
+    {
+      "number": 5,
+      "kind": "correlation",
+      "title": "Pooled correlation hides file variation",
+      "speaker": "Gaurav SS",
+      "seconds": 35,
+      "cues": [
+        "The dataset also limits what we can conclude about reducing telemetry. Downlink and uplink block-error rates have a strong pooled correlation, around 0.9755. But individual source files range from about 0.023 to 0.988, and two files have undefined correlation because an input is constant.",
+        "That variation means a pooled relationship cannot justify automatically dropping a measurement. It also tells us nothing about which metrics a particular vendor actually exposes."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/eda_cleaning_addendum.md"
+      ],
+      "footer": "Source: Team EDA, primary cohort of 43,704 reports",
+      "correlations": [
+        0.022982486791732797,
+        0.03003731766408938,
+        0.04114692005328874,
+        0.05150633612132714,
+        0.07845881826065229,
+        0.09702280626204868,
+        0.10825493297297287,
+        0.1227826401184632,
+        0.12367949838521061,
+        0.1606916587789389,
+        0.17057888265178686,
+        0.1784172666807796,
+        0.18195049051237774,
+        0.1966615084021683,
+        0.24071916680087865,
+        0.26691648972419996,
+        0.27696855558308864,
+        0.3155013520773928,
+        0.3337562069705501,
+        0.3617171587740693,
+        0.4194516817066147,
+        0.4198612022379976,
+        0.47733303115725195,
+        0.6038498565361302,
+        0.6371923273712684,
+        0.657000565133406,
+        0.6736860278909449,
+        0.8016862210910538,
+        0.9778473017622091,
+        0.9778497074718576,
+        0.9780158466228995,
+        0.9781676801077943,
+        0.9792927292634168,
+        0.9805193483078701,
+        0.9813559225123742,
+        0.9855062699945711,
+        0.988157838460566,
+        0.9884368879682226
+      ],
+      "pooled": 0.9754929314382904,
+      "undefined": 2
+    },
+    {
+      "number": 6,
+      "kind": "threat",
+      "title": "Define the boundary before making security claims",
+      "speaker": "Gaurav SS",
+      "seconds": 35,
+      "cues": [
+        "Our analytical boundary begins with recorded radio telemetry. We track the records through audited windows, scores and final decisions. We study the labeled network-activity scenarios without assuming collector compromise, forged telemetry or an automated response.",
+        "The small patterns distinguish a measurement that an implementation never exposes from gaps in reports for a supported measurement. These are different conditions. No verified vendor capability profile exists yet, and provenance defects alone do not prove an attack."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/threat_model.md",
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/research_scope.md"
+      ],
+      "footer": "Source: Reviewed threat model and confirmed research scope",
+      "disclaimer": "Illustrative support patterns. Vendor profiles remain unverified"
+    },
+    {
+      "number": 7,
+      "kind": "evaluation",
+      "title": "Keep related reports in the same partition",
+      "speaker": "Gaurav SS",
+      "seconds": 35,
+      "cues": [
+        "The protocol keeps every source file together. The saved primary split has 24 training groups, eight validation groups and eight test groups. Training contains the three grouped cross-validation folds. Learned preprocessing must fit only the relevant training data, and test evaluation follows frozen choices.",
+        "Windows contain ten reports in source order, with partial tails retained. These are report-count windows. File separation does not prove capture independence, and two benign test groups cannot substantiate very low false-positive rates."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/evaluation_protocol.md"
+      ],
+      "footer": "Source: Approved evaluation protocol EP-1 through EP-6",
+      "groups": [
+        24,
+        8,
+        8
+      ],
+      "benign": [
+        6,
+        2,
+        2
+      ],
+      "windows": [
+        2669,
+        838,
+        899
+      ],
+      "full_windows": 4332,
+      "tails": 74,
+      "disclaimer": "Capture independence remains unverified. Raw timestamp units only"
+    },
+    {
+      "number": 8,
+      "kind": "policy",
+      "title": "Insufficient evidence leads to abstention",
+      "speaker": "Gaurav SS",
+      "seconds": 35,
+      "cues": [
+        "The policy returns benign, attack or abstain. Completeness uses the lowest observed-valid fraction across required metrics, before imputation. We use each tail's actual expected length, so padding or filled values cannot make it look more complete.",
+        "Missing quality, an invalid score or an unsupported short input must remain explicit. Required metrics, producer contracts and numerical cutoffs are still pending. This is the documented policy definition, with a tested completeness helper, rather than a completed empirical policy evaluation."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/abstention_policy.md",
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/src/reliability/completeness.py"
+      ],
+      "footer": "Source: Abstention-policy draft and approved AP-1 completeness definition",
+      "disclaimer": "Required KPIs, numerical cutoffs and producer contracts remain pending"
+    },
+    {
+      "number": 9,
+      "kind": "accounting",
+      "title": "Count abstained attacks as unresolved",
+      "speaker": "Gaurav SS",
+      "seconds": 35,
+      "cues": [
+        "Evaluation retains every cell in this table. An attack can be detected, missed or abstained, and benign cases can also receive any of the three outcomes. An abstained attack stays in the attack denominator and earns no detection credit.",
+        "We report coverage alongside full-population detection and unresolved attacks. A lower error rate among accepted cases could hide reduced attack coverage. Our accounting helper tests these definitions. The final detector and integrated policy still need measured outcomes, which my teammates will add."
+      ],
+      "sources": [
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/docs/evaluation_protocol.md",
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/blob/0c8c9d39bf653e12856337a44d297dd2b35c6f68/src/reliability/outcome_metrics.py"
+      ],
+      "footer": "Source: Approved EP-6 outcome accounting",
+      "disclaimer": "Definitions shown. Empirical model and policy outcomes remain pending"
+    },
+    {
+      "number": 10,
+      "kind": "placeholder",
+      "title": "Nitendra's model and training pipeline",
+      "speaker": "Nitendra Tiwari",
+      "seconds": 50,
+      "cues": [
+        "Add the actual final model, selected features, architecture and training-only preprocessing. Cite your chosen architecture and implementation. Assignment 5.1 is optional scaffolding, not an adopted final model."
+      ],
+      "sources": [],
+      "prompts": [
+        "Actual model architecture and inputs",
+        "Training-only preprocessing",
+        "Final configuration and hardware"
+      ]
+    },
+    {
+      "number": 11,
+      "kind": "placeholder",
+      "title": "Nitendra's learning and calibration results",
+      "speaker": "Nitendra Tiwari",
+      "seconds": 50,
+      "cues": [
+        "Replace this slide with actual training/validation histories, calibration evidence and the documented selection procedure. Keep the test set out of tuning and distinguish developmental validation from final test reporting."
+      ],
+      "sources": [],
+      "prompts": [
+        "Actual learning curves",
+        "Validation and calibration evidence",
+        "Frozen choices before test"
+      ]
+    },
+    {
+      "number": 12,
+      "kind": "placeholder",
+      "title": "Nitendra's model demonstration and evaluation",
+      "speaker": "Nitendra Tiwari",
+      "seconds": 50,
+      "cues": [
+        "Add a representative real input/output example, supported evaluation metrics and a measured throughput or inference-latency demonstration. State device, batch size, timed stages and units. Do not reuse training-loop duration as inference throughput."
+      ],
+      "sources": [],
+      "prompts": [
+        "Representative real input and output",
+        "Measured throughput or latency",
+        "Metrics, coverage and denominators"
+      ]
+    },
+    {
+      "number": 13,
+      "kind": "placeholder",
+      "title": "Team conclusion",
+      "speaker": "Nitendra Tiwari",
+      "seconds": 15,
+      "cues": [
+        "After adding real results, summarize what they support about restricted visibility, the most important limitation and the next step. Do not substitute the assignment smoke test for the research conclusion."
+      ],
+      "sources": [],
+      "prompts": [
+        "Finding supported by actual results",
+        "Most important limitation",
+        "Next step"
+      ]
+    },
+    {
+      "number": 14,
+      "kind": "references",
+      "title": "References",
+      "speaker": "Backup",
+      "seconds": 0,
+      "cues": [
+        "Reference slide. Add the references for model architectures, tools and any new teammate figures before recording."
+      ],
+      "sources": [
+        "https://zenodo.org/records/18923275",
+        "https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/tree/0c8c9d39bf653e12856337a44d297dd2b35c6f68"
+      ],
+      "refs": [
+        "Abed Zadeh, F., Civciss, A., Wickrama Arachchilage, V. R., Liyanage, M., & Sandeepa, C. (2025). 5G open radio access network multi-modal intrusion detection dataset (NetsLab-5GORAN-IDD) [Data set]. Zenodo.",
+        "dodo0-0. (2026). AAI-590-Final-Team-Project-Group3 (revision 0c8c9d3) [Computer software]. GitHub."
+      ]
+    }
+  ],
+  "visualizations": [
+    {
+      "slide": 4,
+      "visual": "Primary/secondary cohort chart"
+    },
+    {
+      "slide": 4,
+      "visual": "Primary scenario-label count chart"
+    },
+    {
+      "slide": 5,
+      "visual": "File-level BLER correlations and pooled reference"
+    },
+    {
+      "slide": 6,
+      "visual": "Observation and trust-boundary pipeline"
+    },
+    {
+      "slide": 6,
+      "visual": "Structural absence versus report gaps"
+    },
+    {
+      "slide": 7,
+      "visual": "Grouped split and nested training CV"
+    },
+    {
+      "slide": 7,
+      "visual": "Ten-report windows with a retained tail"
+    },
+    {
+      "slide": 8,
+      "visual": "Quality-first abstention decision tree"
+    },
+    {
+      "slide": 9,
+      "visual": "Truth-by-three-outcome accounting matrix"
+    }
+  ],
+  "font": "Arial",
+  "slide_size_points": [
+    960,
+    540
+  ],
+  "total_target_seconds": 540,
+  "sources_revision": "0c8c9d39bf653e12856337a44d297dd2b35c6f68",
+  "model_experiments_executed": false
+}

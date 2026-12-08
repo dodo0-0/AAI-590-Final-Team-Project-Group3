@@ -1,4 +1,13 @@
-# Threat model - reviewed bounded model v1.0
+# Threat model - reviewed bounded model v1.1
+
+**Scope clarification 2026-11-17 (D022):** The primary concern is detection
+reliability under [vendor-restricted telemetry visibility](research_scope.md).
+Structural measurement unavailability is a capability constraint, not assumed
+malicious activity or report loss. No particular vendor capability has been
+verified. The previously accepted analytical limits/attacker exclusions remain;
+shortcut checks support evaluation validity and report-degradation scenarios
+are secondary. CAP-01/CAP-02 will supply capability evidence and reviewed
+restriction comparisons before experiments.
 
 **Status: BOUNDED ANALYTICAL MODEL ACCEPTED - 2026-11-15.** This is an offline
 radio-telemetry security/reliability study, not a verified deployment design.

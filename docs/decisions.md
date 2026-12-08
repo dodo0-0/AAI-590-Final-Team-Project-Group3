@@ -360,3 +360,108 @@ evidence, not redundancy or causality claims. Learned preprocessing/model
 selection stays training-only and Nitendra-owned. CAP-01 remains the primary
 next task; this feedback does not replace the vendor-visibility objective.
 
+## D024 - 2026-11-24: Authorized Assignment 5.1 GRU demonstration
+
+Gaurav explicitly requested a minimal custom PyTorch GRU and actual training
+for Assignment 5.1. Implement it as a separate training smoke demonstration,
+reusing the existing primary outer-training cohort, ten-report windows and
+fixed split validation. This authorization permits the bounded assignment
+implementation; it does not transfer Nitendra's final model/calibration role.
+
+Assignment engineering settings: 13 explicitly listed numeric features,
+train-only standardization, one GRU layer/32 hidden units/zero dropout, packed
+retained tails, BCEWithLogitsLoss and Adam 0.001, batch 64, seed 42, one CPU
+epoch. No vendor profile, final required-KPI contract, evaluation definition,
+quality cutoff, calibration or teammate API is approved by these settings.
+Independent capture boundaries remain unverified, so no held-out or vendor
+detection claim follows. Exact configuration and executed evidence are in
+docs/ASSIGNMENT_5_1_EVIDENCE.md; CAP-01/CAP-02 and AP-2 remain gated as before.
+
+## D025 - 2026-12-03: Results and Conclusion submission draft
+
+Gaurav requested the weekly Results and Conclusion sections as a nonbinding
+draft and confirmed no new teammate results are available. Reuse the actual
+audits and November 24 training evidence; do not invent learning curves,
+held-out scores, vendor comparisons or optimization gains. One recorded loss
+is a point, not a trend, and does not diagnose over/underfitting.
+
+The provisional hypothesis wording and future-work notes do not approve an
+experimental comparison, model choice, threshold, scope change or teammate
+interface. Earlier literature/training assignment drafts are submission
+support and do not reassign project responsibilities. Nitendra retains
+models/calibration and Marco degradation/playback. Existing protocol and
+policy gates, REPORT-01 and final scientific conclusions remain unchanged.
+
+## D026 - 2026-12-04: Scoped final report contribution
+
+Gaurav requested his contribution to the final team report using the supplied
+AAI590 Capstone Project Template (1).docx and the 20-page team limit. Prepare
+only threat modeling, evaluation protocol and abstention-policy prose, with
+the supporting audit/implementation findings and a bounded conclusion.
+Provide a template-derived editable section extract and integration guide,
+not a fabricated completed team report.
+
+Do not present earlier Assignment 4.1/5.1 submission work as a reassignment of
+responsibilities; omit the assignment GRU result from this scoped contribution.
+Keep approved definitions distinct from pending policy/producer parameters.
+External dataset attribution and a verified GitHub software reference replace
+local-path citations. No new experiment, profile, threshold, model, interface,
+scope amendment or integration-owner reassignment is approved by this writing.
+
+## D027 - 2026-12-06: Presentation contribution and teammate insertion slides
+
+Gaurav clarified that the presentation should contain his contribution only,
+with a shared draft for teammates to update and record. Do not complete their
+model/playback work or introduce a new demonstration experiment. Prepare six
+finished contribution slides, native notes and his script; mark their sections
+for actual content rather than fabricating results. Earlier assignment GRU
+work does not expand Gaurav's responsibilities or become a final team model.
+
+The brief asks both for a video under ten minutes and an 8-12-minute team
+range. Propose a nine-minute schedule, with Marco 2:45, Gaurav 3:30 and
+Nitendra 2:45; these are speaking allocations, not implementation ownership
+or measured recording time. Rehearsal and the final video must verify each
+member's minimum two minutes and the total duration. Nine content visuals
+within Gaurav's section support the minimum eight-visual team requirement.
+The remaining model/training/results/demo content is an explicit team gap.
+
+## D028 - 2026-12-06: Contribution-only presentation handoff
+
+Gaurav clarified that the PowerPoint itself must include only his part, and
+teammates will add their own parts. Remove their insertion slides and the
+unfinished team conclusion rather than retaining a whole-team skeleton.
+Deliver an eight-slide extract: scoped cover, six own content slides and
+references. Retain the supporting audit/EDA used for evaluation validity.
+
+The cover names Gaurav alone. The matching script contains only his narration
+and no whole-team speaking allocation. It does not assign integration duties.
+The conceptual evaluation pipeline is labeled explicitly; wording that assumed
+teammates would supply all outcomes is replaced by team integration after
+agreement. Earlier shared drafts remain historical, and the report PDF is
+unchanged. No research definition, ownership or experimental result changes.
+
+## D029 - 2026-12-06: Gaurav opens the presentation
+
+Gaurav confirmed he will introduce the project and begin with the EDA. Add
+a brief cover opening and visual research-question slide before the existing
+six content slides. Keep the deck contribution-only; the opening does not
+transfer model/calibration or telemetry/playback ownership. The research
+question remains vendor-restricted visibility with reliability/abstention.
+No new verified vendor profile or measured performance is claimed.
+
+Updated narration targets approximately 4:20 including the opening. This is
+a rehearsal estimate, not a recording measurement or whole-team allocation.
+
+
+
+## D030 - 2026-12-07: Add Introduction and Literature Review writing
+
+Gaurav requested adding Sections 1 and 3 to his report contribution and
+reviewing the resulting page length. Adapt the existing background draft
+around vendor-restricted visibility, sequence-model context, evaluation
+validity and selective prediction. This is authorized report writing, not
+a transfer of Nitendra's model/calibration or Marco's telemetry/playback work.
+The final model configuration remains undecided by this text. Preserve all
+existing research definitions, pending interfaces and empirical limitations.
+The expanded six-page extract remains a draft for review and team integration;
+it does not complete the shared report or its pending experiments.

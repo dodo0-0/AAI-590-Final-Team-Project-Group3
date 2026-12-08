@@ -1430,3 +1430,458 @@ review item, separate from successful execution validation. No upload or push
 was performed or claimed. HAND-01 remains in progress; other research task
 statuses unchanged. Documentation link/filename checks are recorded in the
 current session; no code change or pytest rerun.
+
+## 2026-11-24: Assignment 5.1 custom GRU training smoke evidence
+
+**Current milestone:** M6 assignment demonstration, separately authorized by
+Gaurav. Reviewed checklist/progress, existing notebooks, EDA/cleaning work,
+fixed cohorts/windows/splits and available Python environments. No reusable
+model-ready preprocessing pipeline existed. Existing code/notebooks were
+preserved; the new loader reuses build_splits validation rather than drawing
+new partitions. Final models/calibration remain Nitendra-owned (D024).
+
+**Completed task:** DL51-01 implemented src/reliability/assignment51_gru.py,
+tests/test_assignment51_gru.py, requirements-training.txt, notebook 04 and
+docs/ASSIGNMENT_5_1_EVIDENCE.md. The custom randomly initialized nn.Module
+uses 13 inputs, one 32-unit GRU layer, zero dropout and one attack logit:
+4,545 parameters. Training-only mean/population-SD, strict source/UE/label/raw
+clock checks and packed tails prevent invented repairs or silent tail loss.
+All 50 raw input identities and parent hashes were checked before/after.
+No package installation, original notebook rewrite or raw-data mutation.
+
+**Actual execution:** Existing rocm-jupyter Python 3.11.14 / Torch 2.9.1+cpu,
+CPU one thread, seed 42, deterministic algorithms, BCEWithLogitsLoss,
+Adam lr 0.001, batch 64, one epoch. The command below completed successfully:
+
+```powershell
+$env:PYTHONPATH = 'src'
+& 'C:\Users\saiga\miniforge3\envs\rocm-jupyter\python.exe' -m reliability.assignment51_gru --project . --output results/assignment_5_1_gru_smoke_2026-11-24 --epochs 1 | Tee-Object -FilePath results/assignment_5_1_training_console_2026-11-24.txt
+```
+
+26,455 referenced primary training reports, 2,669 windows (46 tails),
+24 provisional file groups; benign/attack window counts 615/2,054. Epoch 1
+made 42 optimizer updates; sample-weighted training BCE 0.571900883934479.
+Optimization time 0.30494419997558 seconds excludes loading/checkpoint IO.
+Weights changed; checkpoint_epoch_final.pt was reloaded in a fresh model
+and its parameter digest matched. JSON/JSONL/checkpoint are saved under the
+new results directory; exact hashes/config/scaler are in the evidence doc.
+
+**Tests and notebook:** Full suite with Torch and project pytest library:
+102 passed in 5.85s; exact command in the evidence document. No pytest package
+was installed in the external environment. Notebook 04 was validated and
+executed in a fresh rocm-jupyter kernel from notebooks/, kernel history off:
+three code cells, no errors, 7.69 seconds. Default viewer verifies saved
+checkpoint SHA/digest without retraining. Validation JSON is
+results/assignment_5_1_notebook_validation_2026-11-24.json. Optional new-run
+mode creates a distinct directory. Runtime emitted Windows event-loop and
+IPython directory-permission warnings but all cells completed successfully.
+
+**Checklist/dependencies:** DL51-01 complete on execution evidence; broader
+research/report drafts and CAP/AP tasks keep their prior status. Capture
+independence, source clock provenance and vendor profiles remain unresolved.
+This is smoke training only: no validation/test scores, calibration, thresholds,
+abstention, degradation or restricted-visibility comparisons. Updated README,
+notebook/test/results usage and handoff notice; dated shared ZIP unchanged.
+No push, upload or assignment submission performed.
+
+Final read-only checks matched the trained source/checkpoint SHA-256 values,
+JSONL epoch history, changed-weight evidence and all 44 local documentation
+links. Notebook execution counts are 1, 2, 3; no additional training was run.
+
+**Next task / expected deliverable:** Review the assignment evidence and
+notebook with Gaurav/Nitendra; then resume CAP-01 capability evidence and
+AP-2 required-input agreement before any final restriction experiment.
+
+## 2026-12-03: Results and Conclusion weekly submission draft
+
+**Current milestone:** M6 assignment drafting, not implementation or a new
+research experiment. Read checklist/progress and existing notebooks, code,
+assignment notes, actual GRU JSON/JSONL and EDA/protocol evidence. Gaurav
+confirmed no newer teammate results. Reused the existing title/member names
+and inspected the retained capstone template's sections and column dimensions.
+
+**Deliverable:** docs/results_and_conclusion_draft.md and the three-page
+output/pdf/AAI590_Results_and_Conclusion_Draft.pdf, with review notes and a
+reproducible PDF build utility. Includes actual cohort/window/split findings,
+one-epoch training results, a single-point loss figure, limitations and
+pending evaluation/production work. No claims of learning-curve improvement,
+generalization, vendor robustness or policy effectiveness. The draft explicitly
+records the gap against substantial evaluation/optimization progress.
+
+**Checks actually executed:** The build matched checkpoint/source hashes,
+three parent hashes, all 50 raw input hashes, epoch JSON/JSONL and key result
+text; checked page text bounds and preserved 17 existing source/notebook files.
+Rendered all three pages and visually inspected title/authors, columns, table,
+loss point and conclusion. Initial text assertion failed only because PDF
+line breaks split a phrase; normalized extraction whitespace and reran all
+build checks successfully. Validation is recorded under
+results/results_conclusion_draft_2026-12-03/. No new pytest run was warranted
+for document-only changes; the cited 102-test result is historical evidence.
+
+Optional reportlab/pypdf/PyMuPDF libraries were installed into ignored
+results/report_dependencies after the first sandboxed network attempt failed
+and escalated download was approved. No training environment dependency was
+changed. The exact successful build command is in the review notes.
+
+**Tracking and ownership:** RC-DRAFT-01 remains in progress for Gaurav review;
+REPORT-01 and empirical task statuses are unchanged. D025 records nonbinding
+assignment scope and Gaurav's clarification that earlier assignment drafts
+do not expand his role. No new training, scoring, tuning, upload or submission.
+
+**Open questions / next action:** Review the PDF before submission; actual
+validation histories, held-out metrics and restriction/policy results remain
+missing. Add them only when produced and inspected under the existing gates.
+No further model implementation or new experiment is committed by this draft.
+
+### 2026-12-03: Corrected submission references
+
+Gaurav requested References instead of local evidence records and supplied
+https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/tree/main.
+Removed all E1-E4 markers and local paths from the submission manuscript;
+preserved internal traceability only in the review notes. Own results remain
+reported as results, with one author-year software citation and a hanging-indent
+References entry linking to inspected commit 0c8c9d3. No unrelated literature
+was added to pad the bibliography.
+
+The GitHub connector verified README, main-commit metadata, recursive file tree
+and the published initial-smoke-5-1/ASSIGNMENT_5_1_EVIDENCE.md, including actual
+loss and historical test count. Earlier attempted docs/notebooks file URLs
+returned 404 because the published training folder differs from local layout;
+those URLs were not cited. Web access to the main page failed; the connector
+provided the successful read-only verification. No remote write was performed.
+
+The earlier PDF was locked, so generated
+output/pdf/AAI590_Results_and_Conclusion_Draft_References_Updated.pdf.
+Rebuilt and visually reviewed all three pages. Checks verify the clickable
+commit URL, author/title/results text, absence of local evidence markers/paths,
+page bounds and unchanged training inputs/code/notebooks. No model tests or
+experiments rerun. Updated review notes and draft tracking; RC-DRAFT-01 remains
+pending Gaurav review. Recommended next action: use the References_Updated PDF
+for submission review; research scope and missing evaluation results unchanged.
+
+## 2026-12-04: Gaurav's contribution to the final team report
+
+**Current milestone:** M6 scoped reporting. Read checklist/progress, the
+supplied template, threat model, evaluation protocol, abstention policy,
+implemented support utilities and actual cohort/window/split/test artifacts.
+The task is report preparation within Gaurav's responsibilities. Model and
+calibration remain Nitendra-owned; degradation/playback remain Marco-owned.
+
+**Files created:** docs/gaurav_final_report_contribution.md;
+output/doc/AAI590_Gaurav_Report_Contribution.docx;
+output/pdf/AAI590_Gaurav_Report_Contribution.pdf;
+docs/gaurav_report_integration_guide.md; reproducible OOXML builder and
+read-only hidden-Word export helper under scripts/. Updated README link and
+tracking. The 1,673-word extract is four native Word pages, covering supporting
+Data Summary, Methodology threat/cohort/scoring/abstention subsections,
+methodological Results, bounded Conclusion and two APA references. No model
+architecture/playback result was invented and no assignment GRU evidence was
+counted as Gaurav's assigned contribution. Pending numerical/interface choices
+remain explicit. D026 records the scope.
+
+**Template fidelity and rendering:** Read-only Word export of all seven
+reference pages was visually inspected. Recorded source geometry/style/slot
+contract and package inventory under results/final_report_contribution_2026-12-04/.
+The retained template SHA-256 stayed unchanged. Twenty-five preserve-only ZIP
+parts, original styles/theme/customXml/header/footer structures and all three
+section geometries stayed byte-identical. Only body XML, its reference-link
+relationships and core metadata changed. Native Word was used with approved
+background automation because no bundled document dependency loader or
+LibreOffice was exposed in this session. No original DOCX was saved by the
+renderer. The packaged LibreOffice renderer could not apply without its
+required executable; native Word supplied the actual layout verification.
+
+**Actual checks/results:** ZIP/content/section/reference checks passed.
+Verified cohort totals 45,244/43,704/1,540, complete/tail windows 4,332/74,
+24/8/8 primary groups and 2,669/838/899 windows against saved manifests;
+parent relationships and all 50 raw input hashes matched. GitHub connector
+verified the current main commit and published threat/protocol/policy/EDA
+documents at 0c8c9d3; Zenodo confirmed the dataset citation. The source record
+does not authenticate equivalence of the local Kaggle snapshot. Both final
+reference hyperlinks and PDF text bounds passed. No local paths, template
+instructions, placeholder student names or assignment loss remain in the report.
+
+The first build's content assertion expected an AP abbreviation while the
+prose used its full name; corrected the assertion. The initial Word render
+had a fifth page containing only the final reference. Tightened repeated prose
+without shrinking type or changing definitions; rerendered to four pages and
+inspected all latest final-page-1 through final-page-4 PNGs. Detailed hashes and
+checks are in docx_validation.json. No new pytest run or model experiment was
+needed for document-only work; 24/13 component cases are historical recorded
+evidence, not newly executed results.
+
+**Checklist updates:** REPORT-01 moved from not started to in progress based
+on this scoped manuscript and render evidence. Final scientific conclusions,
+empirical tasks, policy cutoffs and Gaurav's review remain incomplete. No push,
+upload, teammate message or final submission was performed.
+
+**Open questions / next action:** Review the editable contribution and give
+it to the team using the integration guide. Combine it with actual model and
+telemetry/playback outputs, deduplicate references and then check the single
+team report's complete 20-page limit. Final model/profile/input agreements and
+measured evaluation outcomes remain dependencies; writing does not resolve them
+or assign all integration work to Gaurav.
+
+## 2026-12-06: Visual presentation contribution and speaker script
+
+**Current milestone:** M6 scoped communication. Inspected checklist/progress,
+the final contribution, source audits, manifests, policy/protocol and latest
+GitHub main metadata. Main remains 0c8c9d3, November 24. Gaurav confirmed no
+new teammate results and clarified that only his portion should be completed;
+other speakers will fill their parts and record the video. D027 records this.
+
+**Files created:** output/ppt/AAI590_Team_Draft_Gaurav_Contribution.pptx;
+docs/presentation/presentation_script_and_handoff.md;
+gaurav_team_deck_content.json and README.md in that folder; preparation,
+native PowerPoint authoring, chart-package and render helpers under scripts/.
+Private validation and renders are in results/presentation_2026-12-06/.
+Added a root README link and PRES-01 tracking. No other research implementation
+or notebook was changed.
+
+The 14-slide shared draft contains six finished Gaurav slides (4-9), nine
+distinct content visualizations, a cover/references and six clearly marked
+teammate insertion slides (2-3, 10-13). Evidence includes cohort/scenario
+charts, file BLER correlations, a bounded observation pipeline, structural
+absence versus report gaps, grouped splits, report windows, policy logic and
+three-outcome accounting. Schematics are labeled illustrative/definitions.
+No model result, throughput or assignment GRU score was fabricated. Gaurav's
+447-word script also survives in native speaker notes. Proposed total timing
+is nine minutes, with each speaker over two minutes; no recording was made.
+
+**Authoring/tool outcome:** Spaces presentation create/connect and template
+picker are not exposed; @oai/artifact-tool import failed with Module not
+found and no dependency loader is available. Native PowerPoint automation
+is the local fallback, with no replacement presentation library installed.
+The first Office attempts exposed optional-metadata and numeric-font casting
+issues, then AddChart/AddChart2 failed in background mode. Corrected the
+casting/PowerShell variable collision and used native OOXML charts with
+embedded XLSX data. Removed the unused failing chart helper. The final deck
+opened read-only and all 14 slides rendered in native PowerPoint.
+
+**Executed checks/results:** Content preparation verified 50 raw input hashes,
+cohort/window/partition counts and chart source summaries. Compiled the Python
+chart helper and parsed PowerShell syntax. Packaged integrity check passed:
+14 slides, three charts, zero findings. Initial layout check used mutually
+exclusive font flags; corrected the invocation. It then identified inherited
+Calibri references. Persisted Arial explicitly and reran: zero layout/font
+findings, including the native table on slide 9. Corrected crowded correlation
+rank labels by naming the ordered-file axis without unnecessary numeric ticks.
+Rendered again and visually inspected every final slide.
+
+Independent readback matched all three native chart caches and embedded
+workbooks to their source arrays, verified every cue/source in all 14 notes
+parts, checked the six insertion markers and finished-slide separation,
+confirmed nine visuals and 540 seconds of proposed allocations, and verified
+PDF text bounds. Final evidence: results/presentation_2026-12-06/final_validation.json.
+No pytest rerun was warranted for presentation utilities; no training,
+inference, scoring, threshold selection or model benchmark was executed.
+
+**Checklist/open questions:** PRES-01 remains in progress for Gaurav review,
+teammate updates and recording. Research/protocol/policy statuses are unchanged.
+No push, upload, teammate message or submission was performed. Recommended
+next step: share the PowerPoint and script, have Marco/Nitendra replace their
+slots and add sources/narration, then rehearse the complete team presentation
+and measure the actual video duration before submitting.
+
+### 2026-12-06: Independent ownership/scope review
+
+Gaurav explicitly requested an independent agent review to ensure assignment
+draft work was not treated as owning most of the project. Spawned
+independent_scope_review as a read-only reviewer. It inspected the actual
+four-page PDF, all 14 slide XML parts and all native speaker notes, with
+the assigned responsibility split and integration guide.
+
+Verdict: no substantive model, calibration, degradation or playback work is
+incorrectly credited to Gaurav. Core methods are accompanied by supporting
+audit/EDA, not a transfer of final feature/model ownership. Assignment 4.1
+literature and Assignment 5.1 GRU results are absent from Gaurav's contribution.
+The team sections remain explicitly unfinished; speaking time does not measure
+implementation ownership. The files are contribution drafts, not complete team
+deliverables.
+
+Minor framing suggestions: make the PDF contribution-extract status more
+visible; label PPT slide 6's pipeline as the conceptual evaluation boundary;
+replace slide 9's assumption that teammates will add outcomes with team
+integration after agreement. These are review findings, not applied edits.
+PDF/PPT hashes match the delivered versions. No research or artifact edits,
+new tests or experiments. Recorded review:
+results/independent_scope_review_2026-12-06.json. REPORT-01/PRES-01 stay in
+progress pending user/team review and integration; this independent review
+does not approve pending policy parameters or finish the team deliverables.
+
+### 2026-12-06: Contribution-only PowerPoint supersedes shared skeleton
+
+Gaurav clarified that the PowerPoint must contain only his own part and that
+teammates will add their sections themselves. D028 supersedes the shared
+insertion-slide approach. Created output/ppt/AAI590_Gaurav_Contribution_Only.pptx,
+docs/presentation/gaurav_presentation_script.md, a matching eight-slide content
+JSON and current handoff guide. Updated root/folder README pointers and
+PRES-01's scope/evidence. The earlier shared draft remains historical.
+
+Retained a scoped cover, six content slides (now 2-7) and references. Removed
+all teammate/model/training/demo/team-conclusion slides and their notes from
+the package; renumbered parts and repaired relationships/metadata. Cover names
+Gaurav only. The script contains no whole-team speaking allocation and replaces
+assumed teammate integration ownership with agreement by the team. The pipeline
+now explicitly says conceptual evaluation boundary. Original report PDF and
+shared-draft hashes are unchanged.
+
+Executed the standard-library extract helper, native PowerPoint read-only
+render, package-integrity and layout/font checks. Eight pages/slides and all
+eight notes/source blocks verified; zero package/layout findings. Three chart
+and workbook pairs remain byte-identical to the already verified data. All
+eight final slide images were inspected; nine content visuals remain. No
+pytest or model experiment was run. Evidence:
+results/presentation_gaurav_only_2026-12-06/extraction_validation.json.
+
+PRES-01 remains in progress for user review and rehearsal. Recommended handoff:
+share the contribution-only PPTX and its matching script, then let teammates
+add their own actual sections. Full-team timing belongs to the later assembled
+presentation; no recording, push, upload or message was performed.
+
+### 2026-12-06: Project opening before Gaurav's EDA
+
+Gaurav confirmed he will start and introduce the project. Created
+output/ppt/AAI590_Gaurav_Intro_EDA_Methodology.pptx, matching content JSON and
+docs/presentation/gaurav_project_opening_script.md. Added a visual research
+question and introduction before the six existing contribution slides.
+Current deck has nine slides and no teammate sections/model results. The
+current guide points to this version; earlier decks and PDF are unchanged.
+D029 records the scope.
+
+Executed the standard-library package helper, native PowerPoint read-only
+render and package/layout checks. All nine slides were visually inspected.
+Opening-question wrapping was refined; a native paragraph end marker briefly
+hid its second line. Moved it after the new line break and checked both lines
+in the rendered PDF/image. Nine notes/source blocks match the script and the
+three chart/workbook pairs are preserved. Detailed evidence is under
+results/presentation_gaurav_intro_2026-12-06/validation.json. No pytest or
+model experiment was executed for this presentation-only update.
+
+PRES-01 remains in progress for review/rehearsal. The script estimates 15
+seconds for the cover, 35 for the question and 210 for the existing six slides,
+totaling 4:20. Actual recording time remains unmeasured. Next action: rehearse
+the opening and EDA-to-methodology transition, then share this contribution
+so teammates can add their own parts. No upload or recording was performed.
+
+
+### 2026-12-07: Expanded contribution with Introduction and Literature Review
+
+Gaurav authorized adding Sections 1 and 3 and checking the resulting length.
+Created docs/gaurav_expanded_report_contribution.md and the corresponding
+AAI590_Gaurav_Expanded_Report_Contribution.docx/PDF under output/doc and
+output/pdf. Reused the existing contribution and Assignment 4.1 literature;
+Sections 2 and 4-6 are preserved verbatim. The current document has 2,543
+words, nine references and six native-Word pages including front matter and
+references. Earlier four-page files remain unchanged. The integration guide
+now points to the expanded version. D030 records the writing scope.
+
+Executed .venv Python scripts/prepare_expanded_report.py, then
+scripts/build_gaurav_report_contribution.py with --source, --output, --qa and
+--record-date 2026-12-07 arguments documented in the guide. Rendered using
+scripts/render_report_word.ps1 (native Word, read-only source). The first
+seven-page render had two references on its last page; tightened only new
+prose, rebuilt and rendered to six pages. Executed
+scripts/check_expanded_report.py with PYTHONPATH=results/report_dependencies.
+ZIP integrity, 25 preserved package parts, three retained section geometries,
+existing-prose preservation, PDF text, names, headings and nine hyperlinks
+passed. All six final page PNGs were visually inspected. Validation is in
+results/expanded_report_contribution_2026-12-07/docx_validation.json.
+Primary publication pages were checked for the selected added literature.
+No pytest or model training was required or executed for this document change.
+
+REPORT-01 remains in progress: document generation/verification is complete,
+but user review and team merge are pending. No model, calibration, telemetry
+degradation or playback implementation was adopted. Capability profiles,
+interfaces, numerical policy parameters and integrated results remain open.
+Next action: Gaurav reviews Sections 1 and 3, then shares the editable extract
+for teammates to merge their own methods/results. Count pages again in the
+assembled report against the 20-page main-report limit. No upload occurred.
+
+### 2026-12-08: Nitendra PR 1 merge-risk review
+
+Inspected GitHub PR 1 at head a59840ccf4335d07d1af8a8df9a85d3e1d19ccb5
+against main 0c8c9d39bf653e12856337a44d297dd2b35c6f68. Nine files are added,
+none modified/deleted; GitHub reported a clean merge. Detailed findings and
+commands are in docs/pr1_merge_review_2026-12-08.md. Referenced model artifacts
+are absent from the inspected repository snapshot. Identified scored-only
+utility denominators, calibration-fit/CV optimism and proposed-interface
+integration limits. Preserved research definitions and ownership.
+
+Executed the PR's new tests in an isolated ignored snapshot: 13 passed in
+24.38s, including synthetic training. Initial rocm-jupyter pytest invocation
+failed because pytest is absent there; reused existing .venv pytest through
+PYTHONPATH without installing anything. A separate synthetic counterexample
+reproduced U=1.0 for scored-only groups versus U=0.75 when the unscored attack
+remains in the denominator. No real-data training or held-out test scoring ran.
+
+PR-REVIEW-01 review is complete; merging and integration remain separate.
+Next action: obtain Nitendra's artifact bundle and request corrections or
+explicit diagnostic-only limits before adopting results/accounting. No merge,
+GitHub comment, approval, teammate message or model-code change was made.
+
+### 2026-12-08: Course-format README and code-submission preparation
+
+Read Instruction-README_GitHub-AAI (12).docx and the user-supplied assignment
+text. Updated README.md to the required title/course/status, installation,
+objective, contributors, methods, technologies, description, license and
+acknowledgments format. Added setup.md and docs/code_submission_checklist.md.
+Original README is retained in ignored results/readme_submission_2026-12-08/.
+Status remains Active; no license or final result/contract was invented.
+
+Remote main inspection found newer merged Marco mask-producer work at
+f403b686ce1d1cd7c30c82613a4762d7269eea36, following Nitendra's PR 1 merge.
+Documented both as available code, with their evidence and limitations;
+did not import or overwrite teammate implementations or approve AP-2.
+The local folder still has no Git checkout and lacks those merged modules.
+Remote tracked cache directories and missing local-to-remote dependency/docs
+paths are noted as final-check items, not silently changed.
+
+Executed scripts/audit_submission_readiness.py (saved-output/source inventory),
+Markdown required-section/link assertions (33 links, zero missing local targets),
+data_audit.py --help, and six notebook SHA-256 preservation checks. The first
+inline inventory attempt failed with a Python comprehension SyntaxError;
+the file-based inventory then succeeded. All six notebooks have saved outputs
+and no saved error outputs; no matching PDFs exist in the proposed export
+folder. Database audit records 25 stored columns, not a selected-feature count.
+Validation and inventory are in results/readme_submission_2026-12-08/.
+No pytest, dataset processing, model training, notebook execution or PDF
+export ran for this documentation task.
+
+Both Canvas file URLs were inaccessible through the tools, and the full final
+project instruction PDF was not found in the inspected local filenames.
+Its additional requirements remain unverified. README-01 remains in progress
+for user/team review, application to a current checkout and publication.
+Next action: review/publish the documentation with its referenced dependency
+and scope files; then prepare notebook PDFs and final Python files from the
+assembled team checkout. No push, upload, URL submission or teammate message
+was performed. Final assembly ownership was not reassigned to Gaurav.
+
+### 2026-12-08: User-authorized GitHub publication preparation
+
+Gaurav requested pushing all project work and a list of notebook PDF exports.
+Cloned current main f403b68 into the ignored isolated checkout
+handoff/github_publish_2026-12-08. The first sandboxed clone failed to connect;
+the approved network-enabled clone succeeded. Compared all local project
+files with the checkout before overlaying them. Existing teammate modules,
+tests, documents and remote-only paths are retained; no remote files are
+deleted. Differences in existing research docs restore the earlier approved
+D022 scope clarifications, without changing numerical protocol definitions.
+The original EDA's code and output data match the remote; only its explanatory
+Markdown differs. Raw data, result payloads, environments, caches and
+credentials are excluded. Supplied templates and all local report/PPT drafts
+are included, with output/README.md identifying the current contribution.
+
+The current renamed report is output/doc/AAI590_Report.docx with
+output/pdf/AAI590_Gaurav_Report.pdf. Both hashes match the verified expanded
+six-page artifacts. Updated the integration guide's links and rebuild command.
+No notebook, report, model or PowerPoint content was regenerated for publishing.
+
+Ran the combined checkout's full tests using rocm-jupyter Python plus the
+existing .venv pytest via PYTHONPATH, with checkout src as the explicit
+pytest pythonpath: 129 passed in 25.06s. This includes the new Assignment 5.1
+tests alongside the merged Nitendra/Marco tests; it is not a rerun of their
+real-data experiments. Publishing manifest/verification records are under
+results/readme_submission_2026-12-08/. A remote commit/ref check is required
+after push before recording publication success. Notebook PDF conversion and
+Canvas submission are separate pending actions.

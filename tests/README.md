@@ -59,3 +59,10 @@ not establish KPI validity, mask provenance or operational observability.
 missing versus invalid values, paired/undefined correlations, large-offset
 stability and parent/timing snapshot guards. Descriptive associations do not
 constitute feature selection, independent-run evidence or vendor profiles.
+
+`test_assignment51_gru.py` adds eight optional Torch cases covering referenced
+training-only scaling, packed-tail invariance, real gradient updates/checkpoint
+round-trip and invalid source/order/label/identity/duplicate/nonfinite inputs.
+Without Torch this module is skipped. With the existing CPU Torch interpreter
+and project pytest library, the full suite passed 102 tests on November 24;
+the exact executed command is in docs/ASSIGNMENT_5_1_EVIDENCE.md.
