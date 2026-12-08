@@ -1,4 +1,11 @@
-# Final code submission: preparation and remaining checks
+# Final team code submission
+
+**Scope correction confirmed by Gaurav:** This is one final-project submission
+covering Gaurav, Nitendra and Marco. It is not a collection of weekly
+assignment submissions. The earlier six-notebook recommendation was too broad:
+the assignment-only smoke demonstration is excluded, and the combined audit
+already contains the three original audit components. Do not attach old
+assignment reports or demonstrations merely because they are in Git history.
 
 **Publication update:** The project files were pushed to `main` in commit
 `75770f0` on December 8, 2026; GitHub's ref and all 143 tracked blobs were
@@ -42,26 +49,34 @@ URL submission or access-setting change was performed here. If the UI
 permits ZIP uploads, a ZIP can preserve source paths, but do not assume it
 replaces the explicitly requested individual `.py` and PDF files.
 
-## Local notebook inventory
+## Final-project notebook PDFs
 
-Saved outputs were inspected without execution or modification. No saved
-error outputs were found in these six notebooks. Execution counters alone
-do not establish clean-kernel reproducibility.
+All six local notebooks were inspected without execution or modification;
+none contained saved error outputs. Two are the canonical final-project
+analysis notebooks below. Execution counters alone do not establish
+clean-kernel reproducibility.
 
-| Notebook | Scope | Matching notebook PDF |
+The current final-project PDF list is:
+
+| Notebook | Final-project contribution | Matching notebook PDF |
 | --- | --- | --- |
 | `AAI590_Data_Cleaning_EDA.ipynb` | Original EDA; historical temporal assumptions qualified in Markdown | Not found in expected export folder |
 | `notebooks/00_combined_dataset_audit.ipynb` | Combined audits and descriptive follow-up | Not found in expected export folder |
-| `notebooks/01_dataset_understanding.ipynb` | Original audit component | Not found in expected export folder |
-| `notebooks/02_source_database_reconciliation.ipynb` | Original reconciliation component | Not found in expected export folder |
-| `notebooks/03_timing_and_metadata_provenance.ipynb` | Original timing component | Not found in expected export folder |
-| `notebooks/04_assignment_5_1_gru_smoke.ipynb` | Assignment-only GRU training/evidence viewer | Not found in expected export folder |
+
+Add **every additional final-project notebook from Nitendra or Marco** if
+they supply one. None was found in the inspected repository outside the
+historical smoke-test notebook. Their merged model and mask implementations
+are `.py` modules and belong in the Python-file submission; do not invent
+notebooks or force Python implementations into notebooks for PDF export.
 
 Proposed destination: `output/notebook_pdfs/`, with each notebook stem as its
 PDF filename. Report PDFs in `output/pdf/` do not substitute for notebook
-exports containing code and saved outputs. The assignment says **all notebook
-work**: do not silently omit original components because a combined version
-exists. Label duplication/history and follow any further instructor directions.
+exports containing code and saved outputs. Include all distinct notebook
+work actually used in the final project. The originals 01-03 are retained
+history; their 23 nonempty analysis cells are already in the current combined
+notebook, together with the descriptive follow-up. They do not need separate
+copies in this final package unless the team uses additional, distinct work
+from them or the instructor explicitly asks for every historical file.
 
 Open each notebook, keep inputs/outputs visible, export to PDF or HTML and
 Print/Save as PDF if necessary. Export does not require new training. Inspect
@@ -71,9 +86,10 @@ the notebook and describe saved-output exports accurately.
 GitHub also has a root-level `00_combined_dataset_audit.ipynb`; its 23 nonempty
 code cells are all contained in the canonical 24-cell combined notebook.
 The two notebook-04 copies (`initial-smoke-5-1/` and `notebooks/`) are
-byte-identical. Use the six canonical paths above for the PDF handoff rather
-than exporting these additional copies. Teammates must add any newer distinct
-notebook work and its PDFs.
+byte-identical assignment demonstrations. Exclude both from the final PDF
+package unless the team explicitly adopts that demonstration as a final
+project component. The final model pipeline is Nitendra's implementation,
+not automatically the earlier Assignment 5.1 smoke run.
 
 ## Raw Python files
 
@@ -87,7 +103,6 @@ does not yet contain merged model/mask modules.
 | Nitendra's merged code | `calibration.py`, `gru_pipeline.py`, `model_interface.py`, `models.py` under `src/reliability/` |
 | Marco's merged code | `src/reliability/mask_producer.py` |
 | Verification | Relevant `tests/*.py` |
-| Historical Assignment 5.1 | `initial-smoke-5-1/assignment51_gru.py` and its test, if included in submitted work |
 | Supporting code | `.py` scripts used to generate submitted artifacts, with inputs documented |
 
 Do not replace notebook PDFs with exported notebook `.py` files. Reusable
@@ -111,3 +126,23 @@ generated files before finalization.
 
 These are submission checks, not an ownership transfer to Gaurav. Final
 assembly needs contributions and artifacts from all three members.
+
+## Team ownership and final upload scope
+
+| Member | Final code/evidence scope |
+| --- | --- |
+| Gaurav | Audits/EDA, cohorts/windows/splits, completeness and outcome accounting; threat/evaluation/abstention documentation |
+| Nitendra | `src/reliability/models.py`, `gru_pipeline.py`, `calibration.py`, `model_interface.py`; actual model configurations, training/validation evidence and checkpoints |
+| Marco | `src/reliability/mask_producer.py`, its tests, interface/mask evidence and exported records |
+
+Submit the final `src/reliability/` package and relevant verification files
+from the shared checkout, excluding `assignment51_gru.py` and its historical
+test unless explicitly adopted by the team. The initial-smoke-5-1 directory,
+weekly assignment report PDFs and earlier presentation drafts are not final
+code-upload requirements. Report, slides and video are separate deliverables
+and must be the **assembled team versions**, not Gaurav's contribution alone.
+
+Keeping historical drafts in Git does not require attaching them to Canvas.
+Nothing in this correction deletes teammates' work or claims the missing
+integrated experiments/agreements are complete. Those scientific gaps remain
+separate from deciding which files belong in the final upload.

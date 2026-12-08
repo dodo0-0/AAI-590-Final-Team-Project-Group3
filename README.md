@@ -159,14 +159,19 @@ planned cases.
   combining provenance audits and descriptive follow-up.
 - The original [EDA notebook](AAI590_Data_Cleaning_EDA.ipynb) is retained;
   its calendar-time plots do not override the approved raw-unit protocol.
-- The Assignment 5.1 GRU is smoke-test training, separate from the final
-  model comparison. Its GitHub location is
-  [initial-smoke-5-1](https://github.com/dodo0-0/AAI-590-Final-Team-Project-Group3/tree/f403b686ce1d1cd7c30c82613a4762d7269eea36/initial-smoke-5-1).
 - Use [setup.md](setup.md) for execution and [handoff](docs/handoff.md) for artifacts.
 - Use [planning/checklist.md](planning/checklist.md) as the task-status authority;
   [progress](docs/progress.md) and [decisions](docs/decisions.md) retain evidence.
 - Follow the [code-submission checklist](docs/code_submission_checklist.md)
-  for notebook PDFs, raw Python files and the repository URL.
+  for the whole team's final notebook PDFs, raw Python files and repository URL.
+
+The final submission covers all three contributors. Historical weekly
+assignment drafts and the Assignment 5.1 smoke demonstration are retained as
+development history; they are not required final deliverables merely because
+they are in the repository. Use the final GRU/TCN pipeline and mask producer
+for the team implementation inventory, and include every final-project
+notebook used by any member. The submission guide identifies the current
+canonical notebooks and Python components.
 
 Raw data, result bundles, credentials, environments, caches and bytecode
 should remain outside Git. Input hashes identify the snapshot; an unavailable

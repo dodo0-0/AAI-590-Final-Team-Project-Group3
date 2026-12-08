@@ -1912,3 +1912,29 @@ complete for this requested publication. README/course-submission review and
 PDF conversion remain separate; review the full Canvas instructions before
 final submission. Verification is recorded in
 results/readme_submission_2026-12-08/publication_verification.json.
+
+### 2026-12-08: Correct final-submission scope to the whole team
+
+Gaurav clarified that the requested code submission is the final team project,
+not weekly assignment work and not only his contribution. Corrected README.md
+and docs/code_submission_checklist.md accordingly. The earlier six-PDF advice
+was too broad: the final analysis entry points are the root EDA notebook and
+notebooks/00_combined_dataset_audit.ipynb, plus any distinct final-project
+notebooks subsequently supplied by either teammate. Original audit notebooks
+01-03 are already represented in the combined audit; notebook 04 is the
+assignment-only smoke demonstration, not automatically a final component.
+
+The final Python inventory includes Gaurav's support modules, Nitendra's
+models/training/calibration/interface and Marco's mask producer with relevant
+tests and actual external artifacts. Historical assignment code/reports and
+duplicate notebooks are excluded from the final upload unless explicitly
+adopted. Existing Git history and project artifacts are retained. Final
+report/slides/video must be assembled team deliverables, not just Gaurav's
+extract. This changes submission packaging, not research definitions or
+implementation ownership, and does not resolve the scientific/interface gaps.
+
+Verified current remote main remains 81365fd before applying this documentation
+correction. No source code, notebook outputs or models changed. No new pytest,
+training or notebook/PDF execution is required for this documentation-only
+change; the previous combined run remains 129 passed. Update the published
+guide under the existing user authorization to push project documentation.
