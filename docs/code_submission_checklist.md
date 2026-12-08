@@ -1,5 +1,10 @@
 # Final code submission: preparation and remaining checks
 
+**Publication update:** The project files were pushed to `main` in commit
+`75770f0` on December 8, 2026; GitHub's ref and all 143 tracked blobs were
+verified. The merged checkout passed 129 tests. This publishes code/docs and
+existing report/PPT files, not notebook PDF exports or a Canvas submission.
+
 Prepared December 8, 2026 from the local README template and Gaurav's supplied
 assignment text. The linked Canvas final-project PDF was inaccessible and
 not found in the inspected project/Downloads filenames. Its additional
@@ -19,10 +24,10 @@ license, interface approval or completed experiment was invented.
 Apply `README.md`, `setup.md` and this guide to the current team checkout.
 Also include `requirements-training.txt` and `docs/research_scope.md` from
 the local workspace: both are referenced by these instructions but were
-absent from the inspected remote root/docs listing. Preserve all newer
-teammate files. The supporting inventory script is
+absent from the earlier inspected remote root/docs listing and are now
+published. Newer teammate files were preserved. The supporting inventory script is
 `scripts/audit_submission_readiness.py`; progress and checklist changes record
-this documentation task. No README change has been pushed by this preparation.
+this documentation task. See the publication verification above.
 
 ## Required upload order
 
@@ -33,7 +38,7 @@ this documentation task. No README change has been pushed by this preparation.
 4. Confirm instructor access to the repository and supporting evidence.
 
 The repository was publicly accessible during inspection. No Canvas upload,
-URL submission, push or access-setting change was performed here. If the UI
+URL submission or access-setting change was performed here. If the UI
 permits ZIP uploads, a ZIP can preserve source paths, but do not assume it
 replaces the explicitly requested individual `.py` and PDF files.
 
@@ -63,10 +68,12 @@ Print/Save as PDF if necessary. Export does not require new training. Inspect
 every page for cropped code/tables, missing plots and omitted cells. Retain
 the notebook and describe saved-output exports accurately.
 
-GitHub also has a root-level `00_combined_dataset_audit.ipynb` and
-`initial-smoke-5-1/04_assignment_5_1_gru_smoke.ipynb`. Compare content/hashes
-with canonical copies before treating them as duplicates. Teammates must add
-any newer notebooks and their PDFs.
+GitHub also has a root-level `00_combined_dataset_audit.ipynb`; its 23 nonempty
+code cells are all contained in the canonical 24-cell combined notebook.
+The two notebook-04 copies (`initial-smoke-5-1/` and `notebooks/`) are
+byte-identical. Use the six canonical paths above for the PDF handoff rather
+than exporting these additional copies. Teammates must add any newer distinct
+notebook work and its PDFs.
 
 ## Raw Python files
 
@@ -91,7 +98,7 @@ generated files before finalization.
 
 ## Final assembler's remaining checks
 
-- [ ] Apply README/setup updates to a synchronized checkout without replacing newer team code.
+- [x] Apply README/setup updates to a synchronized checkout without replacing newer team code; main publication verified at 75770f0.
 - [ ] Check the complete Canvas final-project instructions; the linked PDF was inaccessible here.
 - [ ] Export and visually review all applicable notebook PDFs, including teammate notebooks.
 - [ ] Collect final `.py` files, including merged model and mask modules.

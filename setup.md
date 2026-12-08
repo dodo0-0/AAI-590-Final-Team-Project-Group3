@@ -98,9 +98,10 @@ point. A root-level copy on GitHub is historical and may differ. Review saved
 outputs, or restore artifacts, select the kernel, restart once and Run All.
 Do not restart between parts. The combined audit does not train a model.
 
-Original notebooks 01-03 remain in the preparation workspace but were absent
-from the remote notebooks directory at inspection. They largely appear in
-the combined notebook; do not assume unpublished local paths exist in a clone.
+Original notebooks 01-03 were included in the December 8 publication under
+`notebooks/`. They largely appear in the combined notebook and are retained
+as individual historical audit components. Prefer the canonical combined copy
+for an end-to-end audit; do not use the older root-level copy accidentally.
 
 Notebook 04 defaults to an evidence viewer requiring saved smoke-test artifacts.
 Its remote location is `initial-smoke-5-1/`; the preparation copy is in

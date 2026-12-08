@@ -1885,3 +1885,30 @@ real-data experiments. Publishing manifest/verification records are under
 results/readme_submission_2026-12-08/. A remote commit/ref check is required
 after push before recording publication success. Notebook PDF conversion and
 Canvas submission are separate pending actions.
+
+### 2026-12-08: GitHub publication verified
+
+Published 72 added/updated project paths to main in commit
+75770f08065fdd0ab4b2630f452e5f5bff151a84. GitHub's branch ref and recursive
+tree were checked after the push: all 143 tracked file blob IDs match the
+local commit; no file-hash mismatch. The commit descends directly from
+f403b68, preserving Nitendra/Marco's merged work. Existing tracked cache files
+were not included in the change set; tests regenerated some only locally.
+Markdown line endings/end-of-file whitespace were normalized in the publish
+checkout after git diff --check flagged CRLF/EOF whitespace. No scientific
+text, model logic, notebook data or report/PPT bytes changed in that cleanup.
+
+Git commit was authored using Gaurav's name and the account's GitHub noreply
+address. The network-enabled push completed successfully; publication is no
+longer merely prepared. No force push, raw-data upload, Drive upload, Canvas
+submission or teammate message occurred. Full checkout tests remain the
+recorded 129 passes in 25.06s; no real-data model experiment was rerun.
+
+Canonical notebook PDF list: root AAI590_Data_Cleaning_EDA.ipynb and
+notebooks/00_combined_dataset_audit.ipynb through notebook 04. The remote
+root-level combined notebook has 23 code cells, all contained in the canonical
+24-cell version; the two notebook-04 copies are byte-identical. PUBLISH-01 is
+complete for this requested publication. README/course-submission review and
+PDF conversion remain separate; review the full Canvas instructions before
+final submission. Verification is recorded in
+results/readme_submission_2026-12-08/publication_verification.json.
