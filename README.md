@@ -152,6 +152,12 @@ and Marco's [mask-export evidence](https://github.com/dodo0-0/AAI-590-Final-Team
 Execution documentation is distinct from independent artifact verification.
 The local preparation workspace may lag remote code.
 
+The [verified merged-contribution inventory](docs/teammate_contribution_inventory.md)
+confirms that both teammates' code and written evidence are already in the
+shared repository. Nitendra's handoff contains model/results tables; Marco's
+extract contains methodology/results prose. Use these for team report and
+presentation integration; actual external results remain separate from summaries.
+
 Known challenges include uncertain clock provenance, unverified capture
 independence, only two benign validation and two benign test groups, and
 limited attack-family support in a training fold. Windows count reports
@@ -172,6 +178,8 @@ planned cases.
   [progress](docs/progress.md) and [decisions](docs/decisions.md) retain evidence.
 - Follow the [code-submission checklist](docs/code_submission_checklist.md)
   for the whole team's final notebook PDFs, raw Python files and repository URL.
+- Use the [exact final submission file list](docs/final_submission_file_list.md)
+  for the two canonical notebook PDFs, 16 source modules and 14 relevant tests.
 
 The final submission covers all three contributors. Historical weekly
 assignment drafts and the Assignment 5.1 smoke demonstration are retained as

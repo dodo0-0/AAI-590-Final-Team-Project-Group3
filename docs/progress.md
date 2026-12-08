@@ -1982,3 +1982,30 @@ rerun or certification of the reported numerical results. No tests/training,
 notebook execution, report/PPT generation or teammate messages were performed.
 Next action: use these existing sources for the whole-team assembly and keep
 raw-artifact verification and pending integrated experiments explicit.
+
+### 2026-12-08: Exact final-team code/PDF upload selection
+
+Gaurav requested an updated README based on the fork inventory and an exact
+submission list. README now links the confirmed teammate materials and
+docs/final_submission_file_list.md. The list selects two project notebook
+PDFs, 16 shared source modules and 14 relevant tests, excluding Assignment 5.1
+smoke code/tests and redundant audit notebook copies by default. The source
+selection includes all three workstreams and preserves the existing research
+and interface limits. Added the exact-list link to the code-submission guide.
+
+Copied actual shared code from commit 5b27f62 into ignored
+handoff/final_team_code_submission_2026-12-08/, with setup requirements,
+SHA-256/Git-blob manifest and PDF_EXPORT_LIST.txt. All 34 copied source/test/
+dependency files matched source bytes. Ran pytest on that folder: 121 passed
+in 12.12s. This excludes the eight historical assignment cases included in
+the prior 129-test whole-checkout run. Initial package test invocation failed
+because the relative pytest-library path resolved inside the new folder;
+reran successfully using the existing project .venv pytest absolute path
+with rocm-jupyter Torch. No packages were installed and no real-data model
+experiment or notebook PDF export ran.
+
+Next action: export the two saved project notebooks with code/outputs visible,
+review their PDFs and upload them with the team Python files, then submit the
+repository URL. Report/deck/video remain separate assembled team deliverables.
+The full Canvas instructions and missing external experiment artifacts remain
+explicit checks; file selection does not mark those complete.

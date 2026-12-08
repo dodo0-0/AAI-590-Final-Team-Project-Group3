@@ -1,5 +1,8 @@
 # Final team code submission
 
+For filenames and the prepared local upload folder, use the
+[exact final submission file list](final_submission_file_list.md).
+
 Use [the whole-team handoff](team_handoff.md) and the root README as the
 project-wide entry points. All final deliverables cover Gaurav, Nitendra and
 Marco; individual contribution drafts are inputs to integration only.
