@@ -1,5 +1,9 @@
 # Final team code submission
 
+Use [the whole-team handoff](team_handoff.md) and the root README as the
+project-wide entry points. All final deliverables cover Gaurav, Nitendra and
+Marco; individual contribution drafts are inputs to integration only.
+
 **Scope correction confirmed by Gaurav:** This is one final-project submission
 covering Gaurav, Nitendra and Marco. It is not a collection of weekly
 assignment submissions. The earlier six-notebook recommendation was too broad:

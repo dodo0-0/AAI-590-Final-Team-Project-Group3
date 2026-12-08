@@ -3,6 +3,12 @@
 This project is part of **AAI-590** in the Applied Artificial Intelligence
 program at the **University of San Diego**. Team: **Group 3**.
 
+This is the **whole-team project repository and README** for Gaurav SS,
+Nitendra Tiwari and Marco Gonzalez Ortiz. It covers the shared dataset work,
+model training/calibration, telemetry-quality interface and evaluation. Final
+code, notebook PDFs, report, slides and video are team deliverables; individual
+contribution extracts are intermediate materials for integration.
+
 **Project Status: Active.** Research and integration are in progress.
 Documentation checked December 8, 2026; this is not a completed-system claim.
 
@@ -49,8 +55,9 @@ and require separate justification. See [research scope](docs/research_scope.md)
 | Nitendra Tiwari | Model development, training pipeline and calibration |
 | Marco Gonzalez Ortiz | Telemetry interface and observable-quality masks; degradation/playback remains secondary under the scope clarification |
 
-Weekly assignment drafts do not transfer ownership of teammates' implementations.
-Interfaces remain proposals until the relevant team members record agreement.
+The three workstreams contribute to one team project. Final integration and
+submission cover all members; the table attributes implementation ownership.
+Interfaces remain proposals until the relevant members record agreement.
 No external project partner is identified.
 
 ## Methods Used
@@ -132,9 +139,9 @@ interfaces, numerical quality cutoffs and security constraints remain pending.
 
 | Area | Current evidence and limits |
 | --- | --- |
-| Gaurav's audit/evaluation components | Saved audits/manifests, descriptive summaries, tested completeness and three-outcome accounting helpers; no integrated policy-performance claim |
-| Nitendra's development pipeline | GRU/TCN/linear code and tests merged through PR #1; his handoff reports CV/validation experiments, but logs, predictions and checkpoints must be obtained separately before independent verification |
-| Marco's mask producer | Clean-grid producer and evidence documentation are on GitHub; structural-exposure handling is implemented, but capability profiles and AP-2 remain unagreed |
+| Data preparation and evaluation | Gaurav: saved audits/manifests, descriptive summaries, tested completeness and three-outcome accounting helpers; no integrated policy-performance claim |
+| Models and calibration | Nitendra: GRU/TCN/linear code and tests merged through PR #1; documented CV/validation experiments need their external logs, predictions and checkpoints for independent verification |
+| Telemetry-quality production | Marco: clean-grid producer and evidence documentation are on GitHub; structural-exposure handling is implemented, but capability profiles and AP-2 remain unagreed |
 | Final experiment | Reviewed capability profiles, agreed interfaces and integrated full-denominator evaluation remain pending |
 
 Latest remote contents inspected for this README were at
@@ -159,7 +166,8 @@ planned cases.
   combining provenance audits and descriptive follow-up.
 - The original [EDA notebook](AAI590_Data_Cleaning_EDA.ipynb) is retained;
   its calendar-time plots do not override the approved raw-unit protocol.
-- Use [setup.md](setup.md) for execution and [handoff](docs/handoff.md) for artifacts.
+- Use [setup.md](setup.md) for the whole-team execution environment and
+  [team handoff](docs/team_handoff.md) for components, artifacts and deliverable integration.
 - Use [planning/checklist.md](planning/checklist.md) as the task-status authority;
   [progress](docs/progress.md) and [decisions](docs/decisions.md) retain evidence.
 - Follow the [code-submission checklist](docs/code_submission_checklist.md)

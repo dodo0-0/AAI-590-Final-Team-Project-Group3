@@ -1938,3 +1938,21 @@ correction. No source code, notebook outputs or models changed. No new pytest,
 training or notebook/PDF execution is required for this documentation-only
 change; the previous combined run remains 129 passed. Update the published
 guide under the existing user authorization to push project documentation.
+
+### 2026-12-08: Whole-team README and future final deliverables
+
+Gaurav confirmed that all ongoing final-deliverable work covers the whole team,
+including the README. Added explicit three-member/project-wide framing to
+README.md and setup.md, and created docs/team_handoff.md as the main team
+component/artifact/deliverable index. README navigation now points there rather
+than to the historical Gaurav-only handoff. Kept contributor attribution and
+pending research/interface limits; no implementation ownership was transferred.
+D031 records this standing final-deliverable preference. Existing report and
+PPT contribution extracts remain intermediate, not fabricated assembled outputs.
+
+Documentation/link checks apply to this update. No code, notebook outputs,
+models, PDF/PPT contents or results were changed; the prior combined suite
+remains 129 passed. Continue publishing under the existing user authorization.
+Next action: assemble final team materials from all three contributions and
+resolve/check the explicit artifact and experimental gaps, rather than
+submitting an individual contribution or weekly-assignment collection.

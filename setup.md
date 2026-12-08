@@ -1,7 +1,9 @@
-# Setup and execution
+# Team project setup and execution
 
-Run commands from the project root. These instructions support development;
-they do not declare the capstone complete.
+Run commands from the project root. These instructions cover the shared
+Gaurav/Nitendra/Marco codebase: data audits, model training/calibration,
+observable-quality masks and evaluation. They support development and
+reproduction without declaring the integrated capstone complete.
 
 ## 1. Use the team repository
 
@@ -14,10 +16,10 @@ python -m venv .venv
 ```
 
 For an existing checkout, inspect `git status` and preserve local edits before
-synchronizing. The original preparation folder has no `.git` directory and
-does not automatically receive merges. Do not overwrite a newer team checkout
-with this older folder. The remote was inspected at `f403b68` on December 8,
-2026; record the actual revision used for a new execution.
+synchronizing. Work from the current team checkout rather than copying an
+older individual workspace over merged code. Record the actual Git revision
+used for each execution. See [team handoff](docs/team_handoff.md) for the
+shared component and artifact inventory.
 
 ## 2. Choose dependencies
 

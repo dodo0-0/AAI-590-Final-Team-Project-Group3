@@ -465,3 +465,16 @@ The final model configuration remains undecided by this text. Preserve all
 existing research definitions, pending interfaces and empirical limitations.
 The expanded six-page extract remains a draft for review and team integration;
 it does not complete the shared report or its pending experiments.
+
+## D031 - 2026-12-08: Whole-team final-deliverable framing
+
+Gaurav explicitly confirmed that the README and all ongoing final-submission
+work must cover the complete team project, not only his contribution or
+weekly assignments. Use project-wide README, setup, handoff and submission
+guides. Final report, slides and video must integrate all three members.
+Existing individual extracts remain labeled intermediate contributions.
+
+This authorizes whole-team deliverable framing and integration; it does not
+reassign Nitendra's model/calibration or Marco's telemetry implementations,
+approve pending interfaces/research parameters, or establish missing results.
+Preserve attribution and evidence limits while preparing the shared outputs.
