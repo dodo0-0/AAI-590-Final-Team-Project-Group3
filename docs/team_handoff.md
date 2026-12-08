@@ -5,6 +5,12 @@ Marco Gonzalez Ortiz. It covers one shared final submission. Individual
 workstream notes and contribution extracts support this handoff; they are
 not complete team deliverables by themselves.
 
+The [merged PR/fork contribution inventory](teammate_contribution_inventory.md)
+locates both teammates' existing code, Nitendra's written model/results
+summary and Marco's report-ready extract. Use this material directly;
+separate resending of already merged files is unnecessary. Only the actual
+unshared experiment/export artifacts remain to be obtained for verification.
+
 ## Shared implementation
 
 | Component | Implementation / evidence | Workstream owner |

@@ -1956,3 +1956,29 @@ remains 129 passed. Continue publishing under the existing user authorization.
 Next action: assemble final team materials from all three contributions and
 resolve/check the explicit artifact and experimental gaps, rather than
 submitting an individual contribution or weekly-assignment collection.
+
+### 2026-12-08: Recover teammate material directly from merged PRs/forks
+
+Gaurav asked to inspect today's merges and forks instead of assuming teammates
+must send separate material. Checked PRs 1-3, all branch heads in Nitendra08's
+and mgonzalezo's forks, complete recursive trees, release/Actions artifact
+lists and PR issue/inline comments. All 14 contributed files match current
+team main 2a60cf0 byte-for-byte at the Git blob level. Both teammates' code,
+tests and evidence documents are already available; Marco additionally
+committed report-ready methodology/results text, and Nitendra's handoff has
+model configurations and reported validation/CV comparisons.
+
+Created docs/teammate_contribution_inventory.md and linked it from the shared
+handoff. No additional teammate notebooks, report/deck files or ignored
+result payloads were found on the fork branches; releases/Actions artifacts
+and PR comments were empty. Raw model logs/predictions/checkpoints and Marco's
+export JSON remain absent from inspected GitHub locations, not proven absent
+from Drive or their machines. Only request those missing artifacts/access;
+do not request a resend of available code/documents. Local verification is
+results/readme_submission_2026-12-08/teammate_fork_inventory.json.
+
+This is a read-only contribution/evidence audit plus documentation, not a
+rerun or certification of the reported numerical results. No tests/training,
+notebook execution, report/PPT generation or teammate messages were performed.
+Next action: use these existing sources for the whole-team assembly and keep
+raw-artifact verification and pending integrated experiments explicit.
